@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="t d">
+  <title id="t">Consuelo Oyarvide Durán</title>
+  <desc id="d">Product Management · UX · Agile · Manufacturing &amp; Tech · Data · NGOs · Tech Fleet · GMT-3 Buenos Aires, Argentina</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.15" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#2f6feb" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2f6feb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.5" cy="1.05" r="0.55">
+      <stop offset="0" stop-color="#2ea043" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#2ea043" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#a371f7" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a371f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#a371f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="260" rx="12" fill="url(#bg)"/>
+  <rect width="900" height="260" rx="12" fill="url(#glowA)"/>
+  <rect width="900" height="260" rx="12" fill="url(#glowC)"/>
+  <rect width="900" height="260" rx="12" fill="url(#glowB)"/>
+  <rect x="0.5" y="0.5" width="899" height="259" rx="11.5" fill="none" stroke="#30363d"/>
+
+  <g transform="translate(0,-14)">
+
+  <text x="48" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#8b949e">@OyarvideConsueloScript</text>
+  <text x="48" y="126" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#e6edf3">Consuelo Oyarvide Durán</text>
+  <text x="48" y="156" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" letter-spacing="2.5" fill="#8b949e">PRODUCT MANAGEMENT  ·  UX</text>
+
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">
+    <rect x="48" y="192" width="72" height="28" rx="7" fill="#21262d" stroke="#30363d"/>
+    <text x="84" y="211" text-anchor="middle">Agile</text>
+    <rect x="130" y="192" width="178" height="28" rx="7" fill="#21262d" stroke="#30363d"/>
+    <text x="219" y="211" text-anchor="middle">Manufacturing &amp; Tech</text>
+    <rect x="318" y="192" width="72" height="28" rx="7" fill="#21262d" stroke="#30363d"/>
+    <text x="354" y="211" text-anchor="middle">Data</text>
+    <rect x="400" y="192" width="72" height="28" rx="7" fill="#21262d" stroke="#30363d"/>
+    <text x="436" y="211" text-anchor="middle">NGOs</text>
+    <rect x="482" y="192" width="104" height="28" rx="7" fill="#21262d" stroke="#30363d"/>
+    <text x="534" y="211" text-anchor="middle">Tech Fleet</text>
+  </g>
+  </g>
+
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">
+    <rect x="640" y="28" width="230" height="30" rx="8" fill="#21262d" stroke="#30363d"/>
+    <g transform="translate(661,43)" fill="none" stroke="#58a6ff" stroke-width="1.4">
+      <circle r="8"/><ellipse rx="3.6" ry="8"/><line x1="-8" y1="0" x2="8" y2="0"/>
+    </g>
+    <text x="679" y="48">GMT-3 · Buenos Aires</text>
+    <clipPath id="arg"><rect x="835" y="36" width="24" height="15" rx="2"/></clipPath>
+    <g clip-path="url(#arg)">
+      <rect x="835" y="36" width="24" height="15" fill="#74acdf"/>
+      <rect x="835" y="41" width="24" height="5" fill="#ffffff"/>
+      <circle cx="847" cy="43.5" r="1.8" fill="#f6b40e"/>
+    </g>
+    <rect x="835" y="36" width="24" height="15" rx="2" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
+  </g>
+</svg>

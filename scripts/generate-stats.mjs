@@ -1,8 +1,25 @@
 // Genera assets/stats.svg, repos.svg, stack.svg y contributions.svg con datos reales de la API de GitHub.
-// Sin dependencias (Node 18+). Con DEMO=1 usa una foto de datos reales (16/12/2026), sin red.
-import { writeFileSync, readFileSync } from "node:fs";
+// Sin dependencias (Node 18+). Con DEMO=1 usa una foto de datos reales (17/12/2026), sin red.
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 
 const DEMO = process.env.DEMO === "1";
+// PROFILE_LANG=en genera la versión en inglés (assets/en/* y README.en.md); sin definir, la versión en español.
+const EN = process.env.PROFILE_LANG === "en";
+const A = EN ? "assets/en/" : "assets/";
+const RM = EN ? "README.en.md" : "README.md";
+mkdirSync(A, { recursive: true });
+const NOW = DEMO ? Date.parse("2026-12-17T23:50:00Z") : Date.now();
+const T = EN
+  ? { stats: ["public repos", "active repos (90 days)", "contributions (12 months)", "languages"], signals: "GitHub signals",
+      contrib: (n) => `${n} CONTRIBUTIONS IN THE LAST YEAR`, less: "Less", more: "More", lastWeeks: (n) => `LAST ${n} WEEKS`, contribAria: "Contribution activity",
+      repo: "Repository", upd: "updated", subL: "GITHUB + MARKDOWN, WEIGHTED BY SIZE", subE: "CODE AND TEXT FILES, NO IMAGES", nodata: "No data yet",
+      stackAria: "Languages and file types", stackM: "GITHUB + MARKDOWN, BY SIZE",
+      ago: (d) => (d < 1 ? "today" : d === 1 ? "1 day ago" : d < 30 ? `${d} days ago` : Math.floor(d / 30) === 1 ? "1 month ago" : `${Math.floor(d / 30)} months ago`) }
+  : { stats: ["repos públicos", "repos activos (90 días)", "contribuciones (12 meses)", "lenguajes"], signals: "Señales de GitHub",
+      contrib: (n) => `${n} CONTRIBUCIONES EN EL ÚLTIMO AÑO`, less: "Menos", more: "Más", lastWeeks: (n) => `ÚLTIMAS ${n} SEMANAS`, contribAria: "Actividad de contribuciones",
+      repo: "Repositorio", upd: "actualizado", subL: "GITHUB + MARKDOWN, PONDERADO POR TAMAÑO", subE: "ARCHIVOS DE CÓDIGO Y TEXTO, SIN IMÁGENES", nodata: "Sin datos todavía",
+      stackAria: "Lenguajes y tipos de archivo", stackM: "GITHUB + MARKDOWN, POR TAMAÑO",
+      ago: (d) => (d < 1 ? "hoy" : d === 1 ? "hace 1 día" : d < 30 ? `hace ${d} días` : Math.floor(d / 30) === 1 ? "hace 1 mes" : `hace ${Math.floor(d / 30)} meses`) };
 const token = process.env.GITHUB_TOKEN;
 const login = process.env.GH_USER || process.env.GITHUB_REPOSITORY_OWNER || "";
 if (!DEMO) {
@@ -33,11 +50,14 @@ query($login: String!) {
 }`;
 
 function demoCalendar() {
-  const offs = { 0: 3, 2: 4, 3: 6, 4: 5, 5: 3, 8: 2, 9: 1, 10: 1, 11: 3, 12: 2, 288: 2 };
+  // DEMO_CAL: JSON {"end":"AAAA-MM-DD","days":{"AAAA-MM-DD":cantidad}} con las contribuciones reales.
+  const cal = process.env.DEMO_CAL ? JSON.parse(readFileSync(process.env.DEMO_CAL, "utf8")) : { end: new Date(NOW).toISOString().slice(0, 10), days: {} };
+  const offs = cal.days;
   const days = [];
   for (let i = 364; i >= 0; i--) {
-    const d = new Date(Date.now() - i * DAY);
-    days.push({ date: d.toISOString().slice(0, 10), contributionCount: offs[i] || 0 });
+    const d = new Date(Date.parse(cal.end + "T12:00:00Z") - i * DAY);
+    const date = d.toISOString().slice(0, 10);
+    days.push({ date, contributionCount: offs[date] || 0 });
   }
   const weeks = [];
   let cur = [];
@@ -51,20 +71,37 @@ function demoCalendar() {
 
 // Tipo de cada repo (rótulo chico de arriba) y subtítulo si el repo no tiene descripción en GitHub.
 // Para sumar un repo nuevo: agregá una línea acá (kind: "web" | "app" | "script" | ...).
+// "en" es la descripción para la versión en inglés (si falta, se usa la de GitHub).
 const META = {
-  "materiasur": { kind: "web" },
-  "proyecto.materia.sur": { kind: "web" },
-  "nova-app-responsive": { kind: "app", sub: "Ayudante universitario" },
+  "proyecto.final.web": { kind: "web", en: "Each Latin American country's industries, placed on a historical, social, cultural and political map." },
+  "proyecto.materia.sur": { kind: "web", en: "Design, history and material culture in Latin America" },
+  "nova.app": { kind: "app", sub: "Ayudante universitario", en: "University teaching assistant" },
+  "checklist.entregables.pm.es": { kind: "docs", en: "The checklist you need to deliver every PM document. Spanish version" },
+  "ux.discovery.manufactura.es": { kind: "docs", en: "UX Discovery process applied to manufacturing business logic. Spanish version" },
+  "prd.manufactura.es": { kind: "docs", en: "PRD (Product Requirements Document) applied to manufacturing considerations. Spanish version" },
+  "en.checklist.deliverables.pm": { kind: "docs" },
+  "en.ux.discovery.manufacture": { kind: "docs" },
+  "en.prd.manufacture": { kind: "docs" },
 };
+// Orden fijo de las tarjetas: proyectos primero y después los documentos en el idioma de cada versión. Un repo nuevo que no figure acá va al final.
+const ORDER = EN
+  ? ["proyecto.final.web", "proyecto.materia.sur", "nova.app", "en.ux.discovery.manufacture", "en.prd.manufacture", "en.checklist.deliverables.pm", "ux.discovery.manufactura.es", "prd.manufactura.es", "checklist.entregables.pm.es"]
+  : ["proyecto.final.web", "proyecto.materia.sur", "nova.app", "ux.discovery.manufactura.es", "prd.manufactura.es", "checklist.entregables.pm.es", "en.ux.discovery.manufacture", "en.prd.manufacture", "en.checklist.deliverables.pm"];
 
-// Foto de tus repos públicos tomada el 16/12/2026 (lenguajes de GitHub + Markdown contado desde los archivos).
+// Foto de tus repos públicos tomada el 17/12/2026 (lenguajes de GitHub + Markdown contado desde los archivos).
 const SNAP = {
-  materiasur: { pushedAt: "2026-12-16T23:24:35Z", description: "Las industrias de cada país de Latinoamérica, puestas en mapa histórico, social, cultural y político.",
-    gh: { HTML: 257746, CSS: 29992 }, md: 2053, exts: { css: 1, html: 14, md: 1 } },
-  "proyecto.materia.sur": { pushedAt: "2026-12-16T23:09:21Z", description: "Diseño, historia y cultura material en América Latina",
-    gh: { HTML: 602043, CSS: 83341, Python: 54705, JavaScript: 2491 }, md: 36762, exts: { css: 1, html: 9, js: 1, md: 3, py: 1 } },
-  "nova-app-responsive": { pushedAt: "2026-12-15T22:11:31Z", description: null,
-    gh: { JavaScript: 100268, CSS: 67318, HTML: 30543, Python: 6295 }, md: 34981, exts: { css: 2, html: 18, js: 6, kml: 1, md: 5, py: 1, yaml: 1 } },
+  "proyecto.final.web": { pushedAt: "2026-12-17T03:14:25Z", description: "Las industrias de cada país de Latinoamérica, puestas en mapa histórico, social, cultural y político.",
+    gh: { HTML: 257746, CSS: 29992 }, md: 2015, exts: { md: 1, png: 1, html: 14, svg: 22, ico: 1, jpg: 24, webp: 3, css: 1 } },
+  "proyecto.materia.sur": { pushedAt: "2026-12-17T03:15:29Z", description: "Diseño, historia y cultura material en América Latina",
+    gh: { HTML: 602043, CSS: 83341, Python: 54705, JavaScript: 2491 }, md: 36793, exts: { html: 9, md: 3, js: 1, png: 4, ico: 1, svg: 45, jpg: 22, webp: 3, py: 1, css: 1 } },
+  "nova.app": { pushedAt: "2026-12-17T03:14:53Z", description: null,
+    gh: { JavaScript: 100268, CSS: 67318, HTML: 30543, Python: 6295 }, md: 34982, exts: { md: 5, js: 6, html: 18, png: 10, woff2: 4, zip: 1, css: 2, svg: 1, kml: 1, yaml: 1, py: 1 } },
+  "checklist.entregables.pm.es": { pushedAt: "2026-12-17T23:37:46Z", description: "El check list necesario para tener todos los entregables como PM. Versión español", gh: {}, md: 11347, exts: { md: 6 } },
+  "ux.discovery.manufactura.es": { pushedAt: "2026-12-17T23:37:09Z", description: "Proceso de UX Discovery aplicado a lógica de empresas de manufactura. Versión Español", gh: {}, md: 10405, exts: { md: 5 } },
+  "prd.manufactura.es": { pushedAt: "2026-12-17T23:30:31Z", description: "PRD (Product Requirements Document) aplicado a consideraciones de manufactura. Versión en español", gh: {}, md: 16599, exts: { md: 4 } },
+  "en.ux.discovery.manufacture": { pushedAt: "2026-12-17T23:27:05Z", description: "UX Discovery for Manufacture Business Processes. English version", gh: {}, md: 10063, exts: { md: 5 } },
+  "en.checklist.deliverables.pm": { pushedAt: "2026-12-17T23:17:26Z", description: "The only check-list you need to be able to deliver every document as PM. English version", gh: {}, md: 10846, exts: { md: 6 } },
+  "en.prd.manufacture": { pushedAt: "2026-12-17T23:15:41Z", description: "PRD (Product Requirements Document) manufacture focus with the considerations a PM needs to account for. English version", gh: {}, md: 15624, exts: { md: 4 } },
 };
 
 async function load() {
@@ -74,7 +111,7 @@ async function load() {
       languages: { edges: Object.entries(SNAP[name].gh).map(([n, size]) => ({ size, node: { name: n } })) },
       repositoryTopics: { nodes: [] },
     });
-    return { total: 4, calendar: demoCalendar(), repos: [mk("materiasur"), mk("proyecto.materia.sur"), mk("nova-app-responsive")] };
+    return { total: Object.keys(SNAP).length + 1, calendar: demoCalendar(), repos: Object.keys(SNAP).map(mk) };
   }
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
@@ -141,12 +178,7 @@ for (const r of repos) {
 
 // ---------- helpers ----------
 function ago(iso) {
-  const d = Math.floor((Date.now() - new Date(iso).getTime()) / DAY);
-  if (d < 1) return "hoy";
-  if (d === 1) return "hace 1 día";
-  if (d < 30) return `hace ${d} días`;
-  const m = Math.floor(d / 30);
-  return m === 1 ? "hace 1 mes" : `hace ${m} meses`;
+  return T.ago(Math.floor((NOW - new Date(iso).getTime()) / DAY));
 }
 function wrap(text, width, maxLines) {
   const lines = [];
@@ -187,15 +219,15 @@ const frame = (u, w, h) => `
     <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="11.5" fill="none" stroke="#1f4a8a"/>
     <rect x="28" y="28" width="${w - 56}" height="${h - 56}" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>`;
 
-const active = repos.filter((r) => Date.now() - new Date(r.pushedAt).getTime() < 90 * DAY);
+const active = repos.filter((r) => NOW - new Date(r.pushedAt).getTime() < 90 * DAY);
 const langNames = Object.keys(langBytes);
 
 // ---------- stats.svg ----------
 const stats = [
-  ["repos públicos", String(total)],
-  ["repos activos (90 días)", String(active.length)],
-  ["contribuciones (12 meses)", String(calendar.totalContributions)],
-  ["lenguajes", String(langNames.length)],
+  [T.stats[0], String(total)],
+  [T.stats[1], String(active.length)],
+  [T.stats[2], String(calendar.totalContributions)],
+  [T.stats[3], String(langNames.length)],
 ];
 const TW = 204;
 const cells = stats
@@ -206,7 +238,7 @@ const cells = stats
     <text x="${18 + 14 + String(value).length * 12.5}" y="37" font-size="11.5" fill="#8b949e">${esc(label)}</text>
   </g>`)
   .join("");
-writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" role="img" aria-label="Señales de GitHub">
+writeFileSync(A + "stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" role="img" aria-label="${T.signals}">
   <style>text{font-family:${FONT}}</style>
   <defs>${glow(1)}</defs>
   <rect width="900" height="100" rx="12" fill="#0b0f14"/>
@@ -227,7 +259,7 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
     <text x="14" y="45" font-size="10.5" fill="#8b949e">${esc(label)}</text>
   </g>`).join("");
   const Hm = 14 * 2 + THm * 2 + 10;
-  writeFileSync("assets/m-stats.svg", msvg(360, Hm, "Señales de GitHub", mframe(1, 360, Hm) + tiles));
+  writeFileSync(A + "m-stats.svg", msvg(360, Hm, T.signals, mframe(1, 360, Hm) + tiles));
 }
 
 // ---------- contributions.svg ----------
@@ -250,12 +282,12 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
     .join("");
   const H = 76 + 7 * (S + G) + 32;
   const legend = COL.map((c, i) => `<rect x="${724 + i * 18}" y="32" width="12" height="12" rx="3" fill="${c}"/>`).join("");
-  writeFileSync("assets/contributions.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${H}" viewBox="0 0 900 ${H}" role="img" aria-label="Actividad de contribuciones">
+  writeFileSync(A + "contributions.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${H}" viewBox="0 0 900 ${H}" role="img" aria-label="${T.contribAria}">
   <style>text{font-family:${FONT}}</style>
   <defs>${glow(1, "#2f6feb", "#3fb950")}</defs>${mframe(1, 900, H)}
-  <text x="32" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
-  <text x="716" y="43" text-anchor="end" font-size="13" fill="#8b949e">Menos</text>${legend}
-  <text x="820" y="43" font-size="13" fill="#8b949e">Más</text>
+  <text x="32" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">${T.contrib(calendar.totalContributions)}</text>
+  <text x="716" y="43" text-anchor="end" font-size="13" fill="#8b949e">${T.less}</text>${legend}
+  <text x="820" y="43" font-size="13" fill="#8b949e">${T.more}</text>
   ${rects}
 </svg>
 `);
@@ -270,26 +302,30 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   const my = 52 + 7 * (MS + MG) + 12;
   const mleg = COL.map((c, i) => `<rect x="${252 + i * 15}" y="${my}" width="10" height="10" rx="2" fill="${c}"/>`).join("");
   const mH = my + 24;
-  writeFileSync("assets/m-contributions.svg", msvg(360, mH, "Actividad de contribuciones", mframe(1, 360, mH) + `
-  <text x="14" y="34" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
+  writeFileSync(A + "m-contributions.svg", msvg(360, mH, T.contribAria, mframe(1, 360, mH) + `
+  <text x="14" y="34" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">${T.contrib(calendar.totalContributions)}</text>
   ${mrects}
-  <text x="14" y="${my + 9}" font-size="9.5" fill="#8b949e">ÚLTIMAS ${mweeks.length} SEMANAS</text>
-  <text x="${246}" y="${my + 9}" text-anchor="end" font-size="9.5" fill="#8b949e">Menos</text>${mleg}
-  <text x="${252 + 5 * 15 + 4}" y="${my + 9}" font-size="9.5" fill="#8b949e">Más</text>`));
+  <text x="14" y="${my + 9}" font-size="9.5" fill="#8b949e">${T.lastWeeks(mweeks.length)}</text>
+  <text x="${246}" y="${my + 9}" text-anchor="end" font-size="9.5" fill="#8b949e">${T.less}</text>${mleg}
+  <text x="${252 + 5 * 15 + 4}" y="${my + 9}" font-size="9.5" fill="#8b949e">${T.more}</text>`));
 }
 
 // ---------- una tarjeta clickeable por repo (repo-<nombre>.svg) + bloque del README ----------
 {
-  const shown = repos.filter((r) => /^[A-Za-z0-9._-]+$/.test(r.name)).slice(0, 6);
+  const rank = (n) => { const i = ORDER.indexOf(n); return i < 0 ? 999 : i; };
+  const shown = repos
+    .filter((r) => /^[A-Za-z0-9._-]+$/.test(r.name))
+    .sort((a, b) => rank(a.name) - rank(b.name) || new Date(b.pushedAt) - new Date(a.pushedAt))
+    .slice(0, 12);
   const CW = 876, CH = 184, M = 12;
   const links = [];
   for (const r of shown) {
-    const isActive = Date.now() - new Date(r.pushedAt).getTime() < 90 * DAY;
-    const name = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
+    const isActive = NOW - new Date(r.pushedAt).getTime() < 90 * DAY;
+    const name = r.name.length > 40 ? r.name.slice(0, 39) + "…" : r.name;
     const meta = META[r.name] || {};
     const kind = meta.kind || "repo";
-    const subtitle = r.description || meta.sub || "";
-    const desc = subtitle ? wrap(subtitle, 108, 2) : [];
+    const subtitle = ((EN && meta.en) || r.description || meta.sub || "").trim();
+    const desc = subtitle ? wrap(subtitle, 98, 2) : [];
     const ranked = Object.entries(r.langMap).sort((a, b) => b[1] - a[1]);
     const sum = ranked.reduce((acc, [, v]) => acc + v, 0);
     const share = ranked.map(([n, v], k) => ({ name: n, pct: sum ? (v / sum) * 100 : 0, color: LANGCOL[n] || LFALL[k % LFALL.length] }));
@@ -315,8 +351,8 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
       <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#e6edf3">${Math.round(share[0].pct)}%</text>
       <text y="48" text-anchor="middle" font-size="10" fill="#8b949e" font-family="${MONO}">${esc(share[0].name)}</text>
     </g>`;
-    const foot = `${r.stargazerCount > 0 ? `★ ${r.stargazerCount}   ` : ""}actualizado ${ago(r.pushedAt)}`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CW + 2 * M}" height="${CH + 2 * M}" viewBox="0 0 ${CW + 2 * M} ${CH + 2 * M}" role="img" aria-label="Repositorio ${esc(r.name)}">
+    const foot = `${r.stargazerCount > 0 ? `★ ${r.stargazerCount}   ` : ""}${T.upd} ${ago(r.pushedAt)}`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CW + 2 * M}" height="${CH + 2 * M}" viewBox="0 0 ${CW + 2 * M} ${CH + 2 * M}" role="img" aria-label="${T.repo} ${esc(r.name)}">
   <defs>${glow(1)}</defs>
   <rect width="${CW + 2 * M}" height="${CH + 2 * M}" rx="12" fill="#0b0f14"/>
   <rect width="${CW + 2 * M}" height="${CH + 2 * M}" rx="12" fill="url(#ga1)"/>
@@ -329,13 +365,13 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
     <text x="20" y="26" font-size="12" fill="#8b949e" font-family="${MONO}">• ${esc(kind)}</text>
     <circle cx="${CW - 22}" cy="21" r="5" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
     <text x="20" y="74" font-size="20" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(name)}<tspan fill="#3b82f6">_</tspan></text>
-    ${desc.map((l, k) => `<text x="20" y="${96 + k * 16}" font-size="12.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n    ")}
+    ${desc.map((l, k) => `<text x="20" y="${(desc.length > 1 ? 92 : 96) + k * 15}" font-size="12.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n    ")}
     ${pills}
     <text x="20" y="168" font-size="12" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>${ring}
   </g>
 </svg>
 `;
-    writeFileSync(`assets/repo-${r.name}.svg`, svg);
+    writeFileSync(`${A}repo-${r.name}.svg`, svg);
     // versión móvil (360 de ancho, una por fila)
     {
       const mC = 2 * Math.PI * 24;
@@ -356,8 +392,8 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
         return g;
       }).join("");
       const mdesc = subtitle ? wrap(subtitle, 38, 2) : [];
-      const mname = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
-      writeFileSync(`assets/m-repo-${r.name}.svg`, msvg(360, 156, `Repositorio ${r.name}`, mframe(1, 360, 156) + `
+      const mname = r.name.length > 28 ? r.name.slice(0, 27) + "…" : r.name;
+      writeFileSync(`${A}m-repo-${r.name}.svg`, msvg(360, 156, `${T.repo} ${r.name}`, mframe(1, 360, 156) + `
   <g transform="translate(8,8)">
     <rect width="344" height="140" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
     <line x1="0" y1="30" x2="344" y2="30" stroke="#1f4a8a"/>
@@ -371,12 +407,12 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
     </g>
   </g>`));
     }
-    links.push(`  <a href="https://github.com/${login || "OyarvideConsueloScript"}/${r.name}"><picture><source media="(max-width: 480px)" srcset="assets/m-repo-${r.name}.svg"><img src="assets/repo-${r.name}.svg" alt="Repositorio ${r.name}" width="100%"/></picture></a>`);
+    links.push(`  <a href="https://github.com/${login || "OyarvideConsueloScript"}/${r.name}"><picture><source media="(max-width: 480px)" srcset="${A}m-repo-${r.name}.svg"><img src="${A}repo-${r.name}.svg" alt="${T.repo} ${r.name}" width="100%"/></picture></a>`);
   }
   const block = `<!-- REPOS:START -->\n<p>\n${links.join("\n")}\n</p>\n<!-- REPOS:END -->`;
-  const readme = readFileSync("README.md", "utf8");
+  const readme = readFileSync(RM, "utf8");
   if (readme.includes("<!-- REPOS:START -->") && readme.includes("<!-- REPOS:END -->")) {
-    writeFileSync("README.md", readme.replace(/<!-- REPOS:START -->[\s\S]*?<!-- REPOS:END -->/, () => block));
+    writeFileSync(RM, readme.replace(/<!-- REPOS:START -->[\s\S]*?<!-- REPOS:END -->/, () => block));
   }
 }
 
@@ -401,8 +437,8 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
 
   const langItems = toItems(langBytes, (n, i) => LANG_COLORS[n] || FALLBACK[i % FALLBACK.length]);
   const extItems = toItems(Object.fromEntries(Object.entries(extCount).map(([k, v]) => ["." + k, v])), (n, i) => EXT_COLORS[n] || FALLBACK[i % FALLBACK.length]);
-  const subL = "GITHUB + MARKDOWN, PONDERADO POR TAMAÑO";
-  const subE = "ARCHIVOS DE CÓDIGO Y TEXTO, SIN IMÁGENES";
+  const subL = T.subL;
+  const subE = T.subE;
 
   function card(title, sub, cmd, items, top, uid, h) {
     const body = items.length
@@ -417,7 +453,7 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
     <rect x="360" y="${y - 10}" width="508" height="10" rx="3" fill="#2a2f36"/>${has ? `
     <rect x="360" y="${y - 10}" width="${w.toFixed(1)}" height="10" rx="3" fill="${it.color}"/>` : ""}`;
         }).join("")
-      : `<text x="44" y="92" font-size="14" fill="#8b949e">Sin datos todavía</text>`;
+      : `<text x="44" y="92" font-size="14" fill="#8b949e">${T.nodata}</text>`;
     return `
   <g transform="translate(0,${top})">${mframe(uid, 900, h)}
     <text x="32" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">${esc(sub)}</text>${body}
@@ -425,9 +461,9 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   }
   const h1 = 84 + Math.max(langItems.length, 1) * 40;
   const TH = h1;
-  writeFileSync("assets/stack.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${TH}" viewBox="0 0 900 ${TH}" role="img" aria-label="Lenguajes y tipos de archivo">
+  writeFileSync(A + "stack.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${TH}" viewBox="0 0 900 ${TH}" role="img" aria-label="${T.stackAria}">
   <style>text{font-family:${FONT}}</style>
-  <defs>${glow(1)}</defs>${card("Stack de lenguajes", subL, "stack.scan", langItems, 0, 1, h1)}
+  <defs>${glow(1)}</defs>${card("Stack", subL, "stack.scan", langItems, 0, 1, h1)}
 </svg>
 `);
   {
@@ -442,9 +478,9 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   <rect x="14" y="${y + 9}" width="${w.toFixed(1)}" height="7" rx="3" fill="${it.color}"/>`;
     }).join("");
     const Hm = 70 + Math.max(langItems.length, 1) * 44 + 8;
-    writeFileSync("assets/m-stack.svg", msvg(360, Hm, "Stack de lenguajes", mframe(1, 360, Hm) + `
-  <text x="14" y="34" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#8b949e">GITHUB + MARKDOWN, POR TAMAÑO</text>${rowsM}`));
+    writeFileSync(A + "m-stack.svg", msvg(360, Hm, T.stackAria, mframe(1, 360, Hm) + `
+  <text x="14" y="34" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#8b949e">${T.stackM}</text>${rowsM}`));
   }
 }
 
-console.log("SVG actualizados", DEMO ? "(foto 16/12/2026)" : `para ${login}`);
+console.log("SVG actualizados", DEMO ? "(foto 17/12/2026)" : `para ${login}`);

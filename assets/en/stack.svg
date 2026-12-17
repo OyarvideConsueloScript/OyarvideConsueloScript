@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="284" viewBox="0 0 900 284" role="img" aria-label="Languages and file types">
+  <style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}</style>
+  <defs><radialGradient id="ga1" cx="0.2" cy="0" r="0.6"><stop offset="0" stop-color="#2f6feb" stop-opacity="0.3"/><stop offset="1" stop-color="#2f6feb" stop-opacity="0"/></radialGradient><radialGradient id="gb1" cx="0.9" cy="1" r="0.6"><stop offset="0" stop-color="#a371f7" stop-opacity="0.25"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient><radialGradient id="gc1" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#2ea043" stop-opacity="0.32"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></radialGradient></defs>
+  <g transform="translate(0,0)">
+  <rect width="900" height="284" rx="12" fill="#0b0f14"/>
+  <rect width="900" height="284" rx="12" fill="url(#ga1)"/>
+  <rect width="900" height="284" rx="12" fill="url(#gc1)"/>
+  <rect width="900" height="284" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="899" height="283" rx="11.5" fill="none" stroke="#1f4a8a"/>
+    <text x="32" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">GITHUB + MARKDOWN, WEIGHTED BY SIZE</text>
+    <circle cx="44" cy="87" r="7" fill="#e34c26"/>
+    <text x="64" y="92" font-size="16" font-weight="700" fill="#f0f6fc">HTML</text>
+    <text x="336" y="92" text-anchor="end" font-size="15" font-weight="700" fill="#e34c26">64%</text>
+    <rect x="360" y="82" width="508" height="10" rx="3" fill="#2a2f36"/>
+    <rect x="360" y="82" width="326.9" height="10" rx="3" fill="#e34c26"/>
+    <circle cx="44" cy="127" r="7" fill="#a371f7"/>
+    <text x="64" y="132" font-size="16" font-weight="700" fill="#f0f6fc">CSS</text>
+    <text x="336" y="132" text-anchor="end" font-size="15" font-weight="700" fill="#a371f7">13%</text>
+    <rect x="360" y="122" width="508" height="10" rx="3" fill="#2a2f36"/>
+    <rect x="360" y="122" width="66.3" height="10" rx="3" fill="#a371f7"/>
+    <circle cx="44" cy="167" r="7" fill="#58a6ff"/>
+    <text x="64" y="172" font-size="16" font-weight="700" fill="#f0f6fc">Markdown</text>
+    <text x="336" y="172" text-anchor="end" font-size="15" font-weight="700" fill="#58a6ff">11%</text>
+    <rect x="360" y="162" width="508" height="10" rx="3" fill="#2a2f36"/>
+    <rect x="360" y="162" width="54.6" height="10" rx="3" fill="#58a6ff"/>
+    <circle cx="44" cy="207" r="7" fill="#f1e05a"/>
+    <text x="64" y="212" font-size="16" font-weight="700" fill="#f0f6fc">JavaScript</text>
+    <text x="336" y="212" text-anchor="end" font-size="15" font-weight="700" fill="#f1e05a">7%</text>
+    <rect x="360" y="202" width="508" height="10" rx="3" fill="#2a2f36"/>
+    <rect x="360" y="202" width="37.7" height="10" rx="3" fill="#f1e05a"/>
+    <circle cx="44" cy="247" r="7" fill="#3fb950"/>
+    <text x="64" y="252" font-size="16" font-weight="700" fill="#f0f6fc">Python</text>
+    <text x="336" y="252" text-anchor="end" font-size="15" font-weight="700" fill="#3fb950">4%</text>
+    <rect x="360" y="242" width="508" height="10" rx="3" fill="#2a2f36"/>
+    <rect x="360" y="242" width="22.4" height="10" rx="3" fill="#3fb950"/>
+  </g>
+</svg>
