@@ -10,8 +10,8 @@
 
 Casi 9 años de experiencia en consultoría, manufactura editorial, investigación de procesos productivos y marketing. Trabajo en la intersección entre **producto**, **optimización de procesos productivos** y **análisis de datos**.
 
-- 🛠️ Entiendo el ciclo completo y los frameworks del desarrollo de producto end-to-end. Diseño y prototipo apps y webs funcionales con Figma e IA: flujos de usuario, arquitectura de información, diagramas y seguridad. Hoy sumo back end
-- 🔎 Busco roles de Product Manager, Product Owner, Project Manager o Associate PM en manufactura y UX, en remoto o híbrido en Buenos Aires
+- 🛠️ Entiendo el ciclo completo y los frameworks del desarrollo de producto end-to-end. Diseño y prototipo apps y webs funcionales con Figma e IA: flujos de usuario, arquitectura de información, diagramas y seguridad. Me encuentro apriendo integración de back-end para bases de datos.
+- 🔎 Busco roles de Product Manager, Product Owner, Project Manager o Associate PM en manufactura y UX (en remoto o híbrido en Buenos Aires)
 
 ## Repositorios
 
