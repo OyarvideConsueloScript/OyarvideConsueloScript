@@ -1,0 +1,432 @@
+// Genera assets/stats.svg, repos.svg, stack.svg y contributions.svg con datos reales de la API de GitHub.
+// Sin dependencias (Node 18+). Con DEMO=1 usa una foto de datos reales (16/12/2026), sin red.
+import { writeFileSync, readFileSync } from "node:fs";
+
+const DEMO = process.env.DEMO === "1";
+const token = process.env.GITHUB_TOKEN;
+const login = process.env.GH_USER || process.env.GITHUB_REPOSITORY_OWNER || "";
+if (!DEMO) {
+  if (!token || !login) throw new Error("Faltan GITHUB_TOKEN o GH_USER");
+  // Un usuario de GitHub solo tiene letras, números y guiones.
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Error("GH_USER inválido");
+}
+
+const FONT = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif";
+const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
+const DAY = 864e5;
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// ---------- datos ----------
+const query = `
+query($login: String!) {
+  user(login: $login) {
+    contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount date } } } }
+    repositories(ownerAffiliation: OWNER, isFork: false, first: 100, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
+      totalCount
+      nodes {
+        name description pushedAt stargazerCount isArchived
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }
+        repositoryTopics(first: 3) { nodes { topic { name } } }
+      }
+    }
+  }
+}`;
+
+function demoCalendar() {
+  const offs = { 0: 3, 2: 4, 3: 6, 4: 5, 5: 3, 8: 2, 9: 1, 10: 1, 11: 3, 12: 2, 288: 2 };
+  const days = [];
+  for (let i = 364; i >= 0; i--) {
+    const d = new Date(Date.now() - i * DAY);
+    days.push({ date: d.toISOString().slice(0, 10), contributionCount: offs[i] || 0 });
+  }
+  const weeks = [];
+  let cur = [];
+  for (const d of days) {
+    if (new Date(d.date).getUTCDay() === 0 && cur.length) { weeks.push({ contributionDays: cur }); cur = []; }
+    cur.push(d);
+  }
+  if (cur.length) weeks.push({ contributionDays: cur });
+  return { totalContributions: Object.values(offs).reduce((a, b) => a + b, 0), weeks };
+}
+
+// Foto de tus repos públicos tomada el 16/12/2026 (lenguajes de GitHub + Markdown contado desde los archivos).
+const SNAP = {
+  materiasur: { pushedAt: "2026-12-16T23:24:35Z", description: "Las industrias de cada país de Latinoamérica, puestas en mapa histórico, social, cultural y político.",
+    gh: { HTML: 257746, CSS: 29992 }, md: 2053, exts: { css: 1, html: 14, md: 1 } },
+  "proyecto.materia.sur": { pushedAt: "2026-12-16T23:09:21Z", description: "Diseño, historia y cultura material en América Latina",
+    gh: { HTML: 602043, CSS: 83341, Python: 54705, JavaScript: 2491 }, md: 36762, exts: { css: 1, html: 9, js: 1, md: 3, py: 1 } },
+  "nova-app-responsive": { pushedAt: "2026-12-15T22:11:31Z", description: null,
+    gh: { JavaScript: 100268, CSS: 67318, HTML: 30543, Python: 6295 }, md: 34981, exts: { css: 2, html: 18, js: 6, kml: 1, md: 5, py: 1, yaml: 1 } },
+};
+
+async function load() {
+  if (DEMO) {
+    const mk = (name) => ({
+      name, description: SNAP[name].description, pushedAt: SNAP[name].pushedAt, stargazerCount: 0, isArchived: false,
+      languages: { edges: Object.entries(SNAP[name].gh).map(([n, size]) => ({ size, node: { name: n } })) },
+      repositoryTopics: { nodes: [] },
+    });
+    return { total: 4, calendar: demoCalendar(), repos: [mk("materiasur"), mk("proyecto.materia.sur"), mk("nova-app-responsive")] };
+  }
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables: { login } }),
+  });
+  const json = await res.json();
+  if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors || json));
+  const u = json.data.user;
+  return { total: u.repositories.totalCount, calendar: u.contributionsCollection.contributionCalendar, repos: u.repositories.nodes };
+}
+
+// Extensión -> lenguaje. GitHub no cuenta Markdown como lenguaje, por eso se calcula desde los archivos.
+const EXT_LANG = {
+  html: "HTML", htm: "HTML", css: "CSS", scss: "SCSS", js: "JavaScript", mjs: "JavaScript", cjs: "JavaScript", jsx: "JavaScript",
+  ts: "TypeScript", tsx: "TypeScript", md: "Markdown", markdown: "Markdown", dart: "Dart", java: "Java", py: "Python", sh: "Shell", gs: "Apps Script",
+};
+const NON_CODE = new Set(["png", "jpg", "jpeg", "gif", "svg", "webp", "ico", "woff", "woff2", "ttf", "otf", "eot", "zip", "gz", "pdf", "mp4", "mp3"]);
+const LANGCOL = { HTML: "#e34c26", CSS: "#a371f7", JavaScript: "#f1e05a", Markdown: "#58a6ff", TypeScript: "#3178c6", Dart: "#00b4ab", Java: "#b07219", Python: "#3fb950", SCSS: "#c6538c", Shell: "#89e051", "Apps Script": "#4285f4" };
+const LFALL = ["#58a6ff", "#3fb950", "#d29922", "#db61a2", "#79c0ff", "#ffa657"];
+const SKIP_DIR = /(^|\/)(node_modules|\.git|vendor|dist|build|\.next|coverage)\//;
+
+async function scanRepo(name) {
+  const res = await fetch(`https://api.github.com/repos/${login}/${encodeURIComponent(name)}/git/trees/HEAD?recursive=1`, {
+    headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+  });
+  if (!res.ok) return null;
+  const langs = {};
+  const exts = {};
+  for (const f of (await res.json()).tree || []) {
+    if (f.type !== "blob" || SKIP_DIR.test(f.path)) continue;
+    const base = f.path.split("/").pop();
+    const i = base.lastIndexOf(".");
+    if (i <= 0) continue;
+    const ext = base.slice(i + 1).toLowerCase();
+    if (!/^[a-z0-9]{1,8}$/.test(ext)) continue;
+    exts[ext] = (exts[ext] || 0) + 1;
+    if (EXT_LANG[ext]) langs[EXT_LANG[ext]] = (langs[EXT_LANG[ext]] || 0) + (f.size || 0);
+  }
+  return { langs, exts };
+}
+
+const { total, calendar, repos: all } = await load();
+const repos = all.filter((r) => !r.isArchived && r.name.toLowerCase() !== login.toLowerCase());
+
+const langBytes = {};
+const extCount = {};
+for (const r of repos) {
+  let scan = null;
+  if (DEMO) scan = { langs: SNAP[r.name].md ? { Markdown: SNAP[r.name].md } : {}, exts: SNAP[r.name].exts };
+  else {
+    try { scan = await scanRepo(r.name); } catch { scan = null; }
+  }
+  // Lenguajes: los que calcula GitHub (descarta librerías y archivos minificados) + Markdown, que GitHub no cuenta.
+  const gh = Object.fromEntries(r.languages.edges.map((e) => [e.node.name, e.size]));
+  if (Object.keys(gh).length) {
+    r.langMap = { ...gh };
+    if (scan && scan.langs.Markdown) r.langMap.Markdown = scan.langs.Markdown;
+  } else r.langMap = scan ? { ...scan.langs } : {};
+  for (const [k, v] of Object.entries(r.langMap)) langBytes[k] = (langBytes[k] || 0) + v;
+  // Tipos de archivo: solo código y texto (sin imágenes, fuentes ni comprimidos).
+  if (scan) for (const [k, v] of Object.entries(scan.exts)) if (!NON_CODE.has(k)) extCount[k] = (extCount[k] || 0) + v;
+}
+
+// ---------- helpers ----------
+function ago(iso) {
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / DAY);
+  if (d < 1) return "hoy";
+  if (d === 1) return "hace 1 día";
+  if (d < 30) return `hace ${d} días`;
+  const m = Math.floor(d / 30);
+  return m === 1 ? "hace 1 mes" : `hace ${m} meses`;
+}
+function wrap(text, width, maxLines) {
+  const lines = [];
+  let cur = "";
+  for (const w of String(text).split(/\s+/)) {
+    if ((cur + " " + w).trim().length > width) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim();
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) {
+    const cut = lines.slice(0, maxLines);
+    let last = cut[maxLines - 1];
+    while (last.length > width - 1 && last.includes(" ")) last = last.slice(0, last.lastIndexOf(" "));
+    cut[maxLines - 1] = last.replace(/[ ,.;:]+$/, "") + "…";
+    return cut;
+  }
+  return lines;
+}
+const glow = (u, a = "#2f6feb", b = "#a371f7") =>
+  `<radialGradient id="ga${u}" cx="0.2" cy="0" r="0.6"><stop offset="0" stop-color="${a}" stop-opacity="0.3"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient><radialGradient id="gb${u}" cx="0.9" cy="1" r="0.6"><stop offset="0" stop-color="${b}" stop-opacity="0.25"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient><radialGradient id="gc${u}" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#2ea043" stop-opacity="0.32"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></radialGradient>`;
+// Marco de vidrio para las versiones móviles (mismos colores, radios chicos).
+const mframe = (u, w, h, inner = 0) => `
+  <rect width="${w}" height="${h}" rx="12" fill="#0b0f14"/>
+  <rect width="${w}" height="${h}" rx="12" fill="url(#ga${u})"/>
+  <rect width="${w}" height="${h}" rx="12" fill="url(#gc${u})"/>
+  <rect width="${w}" height="${h}" rx="12" fill="url(#gb${u})"/>
+  <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="11.5" fill="none" stroke="#1f4a8a"/>${inner ? `
+  <rect x="${inner}" y="${inner}" width="${w - 2 * inner}" height="${h - 2 * inner}" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>` : ""}`;
+const msvg = (w, h, aria, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(aria)}">
+  <style>text{font-family:${FONT}}</style>
+  <defs>${glow(1)}</defs>${body}
+</svg>
+`;
+const frame = (u, w, h) => `
+    <rect width="${w}" height="${h}" rx="12" fill="#0b0f14"/>
+    <rect width="${w}" height="${h}" rx="12" fill="url(#ga${u})"/>
+    <rect width="${w}" height="${h}" rx="12" fill="url(#gc${u})"/>
+    <rect width="${w}" height="${h}" rx="12" fill="url(#gb${u})"/>
+    <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="11.5" fill="none" stroke="#1f4a8a"/>
+    <rect x="28" y="28" width="${w - 56}" height="${h - 56}" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>`;
+
+const active = repos.filter((r) => Date.now() - new Date(r.pushedAt).getTime() < 90 * DAY);
+const langNames = Object.keys(langBytes);
+
+// ---------- stats.svg ----------
+const stats = [
+  ["repos públicos", String(total)],
+  ["repos activos (90 días)", String(active.length)],
+  ["contribuciones (12 meses)", String(calendar.totalContributions)],
+  ["lenguajes", String(langNames.length)],
+];
+const TW = 204;
+const cells = stats
+  .map(([label, value], i) => `
+  <g transform="translate(${24 + i * (TW + 12)},18)">
+    <rect width="${TW}" height="64" rx="7" fill="#161b22" stroke="#30363d"/>
+    <text x="18" y="38" font-size="22" font-weight="700" fill="#e6edf3">${esc(value)}</text>
+    <text x="${18 + 14 + String(value).length * 12.5}" y="37" font-size="11.5" fill="#8b949e">${esc(label)}</text>
+  </g>`)
+  .join("");
+writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" role="img" aria-label="Señales de GitHub">
+  <style>text{font-family:${FONT}}</style>
+  <defs>${glow(1)}</defs>
+  <rect width="900" height="100" rx="12" fill="#0b0f14"/>
+  <rect width="900" height="100" rx="12" fill="url(#ga1)"/>
+  <rect width="900" height="100" rx="12" fill="url(#gc1)"/>
+  <rect width="900" height="100" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="899" height="99" rx="11.5" fill="none" stroke="#1f4a8a"/>${cells}
+</svg>
+`);
+
+// stats móvil (2x2)
+{
+  const TWm = 161, THm = 58;
+  const tiles = stats.map(([label, value], i) => `
+  <g transform="translate(${14 + (i % 2) * (TWm + 10)},${14 + Math.floor(i / 2) * (THm + 10)})">
+    <rect width="${TWm}" height="${THm}" rx="7" fill="#161b22" stroke="#30363d"/>
+    <text x="14" y="26" font-size="20" font-weight="700" fill="#e6edf3">${esc(value)}</text>
+    <text x="14" y="45" font-size="10.5" fill="#8b949e">${esc(label)}</text>
+  </g>`).join("");
+  const Hm = 14 * 2 + THm * 2 + 10;
+  writeFileSync("assets/m-stats.svg", msvg(360, Hm, "Señales de GitHub", mframe(1, 360, Hm) + tiles));
+}
+
+// ---------- contributions.svg ----------
+{
+  const weeks = calendar.weeks;
+  const counts = weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount));
+  const max = Math.max(1, ...counts);
+  const lvl = (c) => (c === 0 ? 0 : c <= max * 0.25 ? 1 : c <= max * 0.5 ? 2 : c <= max * 0.75 ? 3 : 4);
+  const COL = ["#1b1f24", "#2a4a73", "#2f5f96", "#3b82f6", "#58a6ff"];
+  const S = 12, G = 3.2;
+  const gridW = weeks.length * (S + G) - G;
+  const x0 = 48 + Math.max(0, (844 - 20 - gridW) / 2);
+  const rects = weeks
+    .map((w, wi) =>
+      w.contributionDays.map((d) => {
+        const row = new Date(d.date).getUTCDay();
+        return `<rect x="${(x0 + wi * (S + G)).toFixed(1)}" y="${(138 + row * (S + G)).toFixed(1)}" width="${S}" height="${S}" rx="3" fill="${COL[lvl(d.contributionCount)]}"/>`;
+      }).join("")
+    )
+    .join("");
+  const H = 138 + 7 * (S + G) + 50;
+  const legend = COL.map((c, i) => `<rect x="${724 + i * 18}" y="64" width="12" height="12" rx="3" fill="${c}"/>`).join("");
+  writeFileSync("assets/contributions.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${H}" viewBox="0 0 900 ${H}" role="img" aria-label="Actividad de contribuciones">
+  <style>text{font-family:${FONT}}</style>
+  <defs>${glow(1, "#2f6feb", "#3fb950")}</defs>${frame(1, 900, H)}
+  <text x="48" y="74" font-size="30" font-weight="700" fill="#f0f6fc">Actividad de contribuciones</text>
+  <text x="48" y="102" font-size="13" font-weight="700" letter-spacing="1.6" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
+  <text x="716" y="75" text-anchor="end" font-size="13" fill="#8b949e">Menos</text>${legend}
+  <text x="820" y="75" font-size="13" fill="#8b949e">Más</text>
+  ${rects}
+</svg>
+`);
+  // versión móvil: últimas 24 semanas
+  const MW = 24, MS = 10, MG = 2.8;
+  const mweeks = weeks.slice(-MW);
+  const mx0 = 28 + Math.max(0, (304 - (mweeks.length * (MS + MG) - MG)) / 2);
+  const mrects = mweeks.map((w, wi) => w.contributionDays.map((d) => {
+    const row = new Date(d.date).getUTCDay();
+    return `<rect x="${(mx0 + wi * (MS + MG)).toFixed(1)}" y="${(96 + row * (MS + MG)).toFixed(1)}" width="${MS}" height="${MS}" rx="2" fill="${COL[lvl(d.contributionCount)]}"/>`;
+  }).join("")).join("");
+  const my = 96 + 7 * (MS + MG) + 12;
+  const mleg = COL.map((c, i) => `<rect x="${236 + i * 15}" y="${my}" width="10" height="10" rx="2" fill="${c}"/>`).join("");
+  const mH = my + 40;
+  writeFileSync("assets/m-contributions.svg", msvg(360, mH, "Actividad de contribuciones", mframe(1, 360, mH, 14) + `
+  <text x="28" y="50" font-size="18" font-weight="700" fill="#f0f6fc">Actividad de contribuciones</text>
+  <text x="28" y="70" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
+  ${mrects}
+  <text x="28" y="${my + 9}" font-size="9.5" fill="#8b949e">ÚLTIMAS ${mweeks.length} SEMANAS</text>
+  <text x="${230}" y="${my + 9}" text-anchor="end" font-size="9.5" fill="#8b949e">Menos</text>${mleg}
+  <text x="${236 + 5 * 15 + 4}" y="${my + 9}" font-size="9.5" fill="#8b949e">Más</text>`));
+}
+
+// ---------- una tarjeta clickeable por repo (repo-<nombre>.svg) + bloque del README ----------
+{
+  const shown = repos.filter((r) => /^[A-Za-z0-9._-]+$/.test(r.name)).slice(0, 6);
+  const CW = 416, CH = 184, M = 12;
+  const links = [];
+  for (const r of shown) {
+    const isActive = Date.now() - new Date(r.pushedAt).getTime() < 90 * DAY;
+    const name = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
+    const desc = r.description ? wrap(r.description, 36, 2) : [];
+    const ranked = Object.entries(r.langMap).sort((a, b) => b[1] - a[1]);
+    const sum = ranked.reduce((acc, [, v]) => acc + v, 0);
+    const share = ranked.map(([n, v], k) => ({ name: n, pct: sum ? (v / sum) * 100 : 0, color: LANGCOL[n] || LFALL[k % LFALL.length] }));
+    const fmt = (p) => (p < 1 ? "<1%" : `${Math.round(p)}%`);
+    let tx = 20;
+    const pills = share.slice(0, 3).map((l) => {
+      const t = `${l.name} ${fmt(l.pct)}`;
+      const w = t.length * 6.9 + 18;
+      const g = `<g transform="translate(${tx},118)"><rect width="${w}" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="12" r="3.5" fill="${l.color}"/><text x="${w / 2 + 5}" y="16" text-anchor="middle" font-size="11.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
+      tx += w + 8;
+      return g;
+    }).join("");
+    const C = 2 * Math.PI * 30;
+    let acc = 0;
+    const arcs = share.map((l) => {
+      const len = (C * l.pct) / 100;
+      const seg = `<circle r="30" fill="none" stroke="${l.color}" stroke-width="7" stroke-dasharray="${Math.max(len - 1.2, 0.5).toFixed(2)} ${(C - Math.max(len - 1.2, 0.5)).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90)"/>`;
+      acc += len;
+      return seg;
+    }).join("");
+    const ring = !share.length ? "" : `<g transform="translate(${CW - 66},96)">
+      <circle r="30" fill="none" stroke="#21262d" stroke-width="7"/>${arcs}
+      <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#e6edf3">${Math.round(share[0].pct)}%</text>
+      <text y="48" text-anchor="middle" font-size="10" fill="#8b949e" font-family="${MONO}">${esc(share[0].name)}</text>
+    </g>`;
+    const foot = `${r.stargazerCount > 0 ? `★ ${r.stargazerCount}   ` : ""}actualizado ${ago(r.pushedAt)}`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CW + 2 * M}" height="${CH + 2 * M}" viewBox="0 0 ${CW + 2 * M} ${CH + 2 * M}" role="img" aria-label="Repositorio ${esc(r.name)}">
+  <defs>${glow(1)}</defs>
+  <rect width="${CW + 2 * M}" height="${CH + 2 * M}" rx="12" fill="#0b0f14"/>
+  <rect width="${CW + 2 * M}" height="${CH + 2 * M}" rx="12" fill="url(#ga1)"/>
+  <rect width="${CW + 2 * M}" height="${CH + 2 * M}" rx="12" fill="url(#gc1)"/>
+  <rect width="${CW + 2 * M}" height="${CH + 2 * M}" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="${CW + 2 * M - 1}" height="${CH + 2 * M - 1}" rx="11.5" fill="none" stroke="#1f4a8a"/>
+  <g transform="translate(${M},${M})">
+    <rect width="${CW}" height="${CH}" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
+    <line x1="0" y1="40" x2="${CW}" y2="40" stroke="#1f4a8a"/>
+    <text x="20" y="26" font-size="12" fill="#8b949e" font-family="${MONO}">• ${esc(r.name.length > 30 ? r.name.slice(0, 29) + "…" : r.name)}</text>
+    <circle cx="${CW - 22}" cy="21" r="5" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
+    <text x="20" y="74" font-size="20" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(name)}<tspan fill="#3b82f6">_</tspan></text>
+    ${desc.map((l, k) => `<text x="20" y="${96 + k * 16}" font-size="12.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n    ")}
+    ${pills}
+    <text x="20" y="168" font-size="12" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>${ring}
+  </g>
+</svg>
+`;
+    writeFileSync(`assets/repo-${r.name}.svg`, svg);
+    // versión móvil (180 de ancho, dos por fila)
+    {
+      const mC = 2 * Math.PI * 22;
+      let macc = 0;
+      const marcs = share.map((l) => {
+        const len = (mC * l.pct) / 100;
+        const seg = `<circle r="22" fill="none" stroke="${l.color}" stroke-width="6" stroke-dasharray="${Math.max(len - 1, 0.5).toFixed(2)} ${(mC - Math.max(len - 1, 0.5)).toFixed(2)}" stroke-dashoffset="${(-macc).toFixed(2)}" transform="rotate(-90)"/>`;
+        macc += len;
+        return seg;
+      }).join("");
+      const mring = !share.length ? "" : `<g transform="translate(46,86)"><circle r="22" fill="none" stroke="#21262d" stroke-width="6"/>${marcs}<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#e6edf3">${Math.round(share[0].pct)}%</text></g>`;
+      const mtags = share.slice(0, 3).map((l, k) => `<circle cx="90" cy="${72 + k * 18}" r="3.5" fill="${l.color}"/><text x="98" y="${76 + k * 18}" font-size="10" fill="#9fc4f5" font-family="${MONO}">${esc((l.name.length > 9 ? l.name.slice(0, 8) + "…" : l.name) + " " + fmt(l.pct))}</text>`).join("");
+      const mname = r.name.length > 20 ? r.name.slice(0, 19) + "…" : r.name;
+      writeFileSync(`assets/m-repo-${r.name}.svg`, msvg(180, 156, `Repositorio ${r.name}`, mframe(1, 180, 156) + `
+  <g transform="translate(8,8)">
+    <rect width="164" height="140" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
+    <line x1="0" y1="34" x2="164" y2="34" stroke="#1f4a8a"/>
+    <text x="12" y="22" font-size="11.5" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(mname)}</text>
+    <circle cx="150" cy="17" r="4" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
+    <g transform="translate(-8,-8)">${mring}${mtags}</g>
+    <text x="12" y="128" font-size="9.5" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>
+  </g>`));
+    }
+    links.push(`  <a href="https://github.com/${login || "OyarvideConsueloScript"}/${r.name}"><picture><source media="(max-width: 600px)" srcset="assets/m-repo-${r.name}.svg"><img src="assets/repo-${r.name}.svg" alt="Repositorio ${r.name}" width="49%"/></picture></a>`);
+  }
+  const block = `<!-- REPOS:START -->\n<p>\n${links.join("\n")}\n</p>\n<!-- REPOS:END -->`;
+  const readme = readFileSync("README.md", "utf8");
+  if (readme.includes("<!-- REPOS:START -->") && readme.includes("<!-- REPOS:END -->")) {
+    writeFileSync("README.md", readme.replace(/<!-- REPOS:START -->[\s\S]*?<!-- REPOS:END -->/, () => block));
+  }
+}
+
+// ---------- stack.svg ----------
+{
+  const LANG_COLORS = { HTML: "#e34c26", CSS: "#a371f7", JavaScript: "#f1e05a", Markdown: "#58a6ff", TypeScript: "#3178c6", Dart: "#00b4ab", Java: "#b07219", Python: "#3fb950", SCSS: "#c6538c", Shell: "#89e051", "Apps Script": "#4285f4" };
+  const EXT_COLORS = { ".html": "#e34c26", ".css": "#a371f7", ".js": "#f1e05a", ".ts": "#3178c6", ".dart": "#00b4ab", ".java": "#b07219", ".md": "#58a6ff", ".py": "#3fb950", ".json": "#8b949e", ".png": "#3fb950", ".jpg": "#3fb950", ".jpeg": "#3fb950", ".svg": "#db61a2", ".webp": "#3fb950" };
+  const FALLBACK = ["#58a6ff", "#3fb950", "#d29922", "#db61a2", "#79c0ff", "#ffa657"];
+
+  function toItems(map, colorFor, max = 6) {
+    const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+    const sum = entries.reduce((a, [, v]) => a + v, 0) || 1;
+    let list = entries.map(([name, v], i) => ({ name, pct: (v / sum) * 100, color: colorFor(name, i) }));
+    if (list.length > max) {
+      const rest = list.slice(max - 1);
+      list = list.slice(0, max - 1);
+      list.push({ name: "Otros", pct: rest.reduce((a, x) => a + x.pct, 0), color: "#6e7681" });
+    }
+    return list;
+  }
+  const pend = (names, colors) => names.map((n, i) => ({ name: n, pct: null, color: colors[n] || FALLBACK[i] }));
+
+  const langItems = toItems(langBytes, (n, i) => LANG_COLORS[n] || FALLBACK[i % FALLBACK.length]);
+  const extItems = toItems(Object.fromEntries(Object.entries(extCount).map(([k, v]) => ["." + k, v])), (n, i) => EXT_COLORS[n] || FALLBACK[i % FALLBACK.length]);
+  const subL = "GITHUB + MARKDOWN, PONDERADO POR TAMAÑO";
+  const subE = "ARCHIVOS DE CÓDIGO Y TEXTO, SIN IMÁGENES";
+
+  function card(title, sub, cmd, items, top, uid, h) {
+    const body = items.length
+      ? items.map((it, k) => {
+          const y = 150 + k * 40;
+          const has = it.pct !== null;
+          const w = has ? Math.max(6, (480 * it.pct) / 100) : 0;
+          return `
+    <circle cx="58" cy="${y - 5}" r="7" fill="${it.color}"/>
+    <text x="78" y="${y}" font-size="16" font-weight="700" fill="#f0f6fc">${esc(it.name)}</text>
+    <text x="336" y="${y}" text-anchor="end" font-size="15" font-weight="700" fill="${has ? it.color : "#6e7681"}">${has ? Math.round(it.pct) + "%" : "···"}</text>
+    <rect x="360" y="${y - 10}" width="480" height="10" rx="3" fill="#2a2f36"/>${has ? `
+    <rect x="360" y="${y - 10}" width="${w.toFixed(1)}" height="10" rx="3" fill="${it.color}"/>` : ""}`;
+        }).join("")
+      : `<text x="58" y="150" font-size="14" fill="#8b949e">Sin datos todavía</text>`;
+    return `
+  <g transform="translate(0,${top})">${frame(uid, 900, h)}
+    <text x="48" y="74" font-size="30" font-weight="700" fill="#f0f6fc">${esc(title)}</text>
+    <text x="840" y="70" text-anchor="end" font-size="15" font-weight="700" fill="#58a6ff">&gt; ${esc(cmd)}</text>
+    <text x="48" y="100" font-size="13" font-weight="700" letter-spacing="1.6" fill="#8b949e">${esc(sub)}</text>${body}
+  </g>`;
+  }
+  const h1 = 170 + Math.max(langItems.length, 1) * 40;
+  const TH = h1;
+  writeFileSync("assets/stack.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${TH}" viewBox="0 0 900 ${TH}" role="img" aria-label="Lenguajes y tipos de archivo">
+  <style>text{font-family:${FONT}}</style>
+  <defs>${glow(1)}</defs>${card("Stack de lenguajes", subL, "stack.scan", langItems, 0, 1, h1)}
+</svg>
+`);
+  {
+    const rowsM = langItems.map((it, k) => {
+      const y = 108 + k * 44;
+      const w = Math.max(6, (304 * it.pct) / 100);
+      return `
+  <circle cx="34" cy="${y - 4}" r="5" fill="${it.color}"/>
+  <text x="46" y="${y}" font-size="13" font-weight="700" fill="#f0f6fc">${esc(it.name)}</text>
+  <text x="332" y="${y}" text-anchor="end" font-size="13" font-weight="700" fill="${it.color}">${Math.round(it.pct)}%</text>
+  <rect x="28" y="${y + 9}" width="304" height="7" rx="3" fill="#2a2f36"/>
+  <rect x="28" y="${y + 9}" width="${w.toFixed(1)}" height="7" rx="3" fill="${it.color}"/>`;
+    }).join("");
+    const Hm = 108 + Math.max(langItems.length, 1) * 44 + 12;
+    writeFileSync("assets/m-stack.svg", msvg(360, Hm, "Stack de lenguajes", mframe(1, 360, Hm, 14) + `
+  <text x="28" y="50" font-size="19" font-weight="700" fill="#f0f6fc">Stack de lenguajes</text>
+  <text x="28" y="70" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">GITHUB + MARKDOWN, POR TAMAÑO</text>${rowsM}`));
+  }
+}
+
+console.log("SVG actualizados", DEMO ? "(foto 16/12/2026)" : `para ${login}`);

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="462" viewBox="0 0 900 462" role="img" aria-label="Entregables de producto">
+  <style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}</style>
+  <defs><radialGradient id="ga1" cx="0.2" cy="0" r="0.6"><stop offset="0" stop-color="#2f6feb" stop-opacity="0.3"/><stop offset="1" stop-color="#2f6feb" stop-opacity="0"/></radialGradient><radialGradient id="gc1" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#2ea043" stop-opacity="0.32"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></radialGradient><radialGradient id="gb1" cx="0.9" cy="1" r="0.6"><stop offset="0" stop-color="#a371f7" stop-opacity="0.25"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient></defs>
+  <rect width="900" height="462" rx="12" fill="#0b0f14"/>
+  <rect width="900" height="462" rx="12" fill="url(#ga1)"/>
+  <rect width="900" height="462" rx="12" fill="url(#gc1)"/>
+  <rect width="900" height="462" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="899" height="461" rx="11.5" fill="none" stroke="#1f4a8a"/>
+  <rect x="28" y="28" width="844" height="406" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
+  <text x="48" y="66" font-size="24" font-weight="700" fill="#f0f6fc">Entregables</text>
+  <text x="852" y="62" text-anchor="end" font-size="13" font-weight="700" fill="#58a6ff">&gt; deliverables.list</text>
+  <text x="48" y="90" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">LO QUE ENTREGO EN UN PROYECTO DE PRODUCTO</text>
+  <g transform="translate(48,116)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Dashboards de KPIs</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Datos complejos convertidos en</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">insights accionables</text>
+  </g>
+  <g transform="translate(320,116)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Mapeos de stakeholders</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Requerimientos y partes</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">interesadas</text>
+  </g>
+  <g transform="translate(592,116)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Prototipos de UX</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Flujos de usuario y prototipos en</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Figma</text>
+  </g>
+  <g transform="translate(48,194)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Design systems</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Componentes, tokens y reglas de</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">uso</text>
+  </g>
+  <g transform="translate(320,194)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Guías editoriales</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Tono, estilo y criterios de</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">contenido</text>
+  </g>
+  <g transform="translate(592,194)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Planes go-to-market</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Posicionamiento y estrategia de</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">lanzamiento</text>
+  </g>
+  <g transform="translate(48,272)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">PRDs y especificaciones</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Alcance, criterios de aceptación y</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">métricas</text>
+  </g>
+  <g transform="translate(320,272)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Roadmaps y priorización</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Now / Next / Later con criterios</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">claros</text>
+  </g>
+  <g transform="translate(592,272)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Backlogs e historias de usuario</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Épicas, historias y definición de</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">listo</text>
+  </g>
+  <g transform="translate(48,350)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Investigación de usuarios</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Entrevistas, síntesis y hallazgos</text>
+  </g>
+  <g transform="translate(320,350)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Mapeo de procesos</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Cuellos de botella y mejoras en</text><text x="30" y="58" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">manufactura</text>
+  </g>
+  <g transform="translate(592,350)">
+    <rect width="260" height="68" rx="7" fill="#0d1117" stroke="#1f4a8a"/>
+    <rect x="14" y="17" width="6" height="6" rx="1.5" fill="#3b82f6"/>
+    <text x="30" y="26" font-size="13" font-weight="700" fill="#f0f6fc">Reportes de seguimiento</text>
+    <text x="30" y="44" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Estado, riesgos y decisiones clave</text>
+  </g>
+</svg>

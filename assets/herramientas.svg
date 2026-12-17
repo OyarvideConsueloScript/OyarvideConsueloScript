@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="Herramientas">
+  <style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}</style>
+  <defs><radialGradient id="ga1" cx="0.2" cy="0" r="0.6"><stop offset="0" stop-color="#2f6feb" stop-opacity="0.3"/><stop offset="1" stop-color="#2f6feb" stop-opacity="0"/></radialGradient><radialGradient id="gc1" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#2ea043" stop-opacity="0.32"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></radialGradient><radialGradient id="gb1" cx="0.9" cy="1" r="0.6"><stop offset="0" stop-color="#a371f7" stop-opacity="0.25"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient></defs>
+  <rect width="900" height="214" rx="12" fill="#0b0f14"/>
+  <rect width="900" height="214" rx="12" fill="url(#ga1)"/>
+  <rect width="900" height="214" rx="12" fill="url(#gc1)"/>
+  <rect width="900" height="214" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="899" height="213" rx="11.5" fill="none" stroke="#1f4a8a"/>
+  <rect x="28" y="28" width="844" height="158" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
+  <text x="48" y="74" font-size="30" font-weight="700" fill="#f0f6fc">Herramientas</text>
+  <text x="840" y="70" text-anchor="end" font-size="15" font-weight="700" fill="#58a6ff">&gt; tools.list</text>
+  <text x="48" y="100" font-size="13" font-weight="700" letter-spacing="1.6" fill="#8b949e">DISEÑO, FRONT-END Y METODOLOGÍA</text>
+  <g transform="translate(48,124)">
+    <rect width="155" height="40" rx="8" fill="#10223f" stroke="#1f4a8a"/>
+    <circle cx="22" cy="20" r="6" fill="#3fb950"/>
+    <text x="38" y="25" font-size="14" font-weight="700" fill="#e6edf3">Agile · Scrum</text>
+  </g>
+  <g transform="translate(215,124)">
+    <rect width="88" height="40" rx="8" fill="#10223f" stroke="#1f4a8a"/>
+    <circle cx="22" cy="20" r="6" fill="#ff7262"/>
+    <text x="38" y="25" font-size="14" font-weight="700" fill="#e6edf3">Figma</text>
+  </g>
+  <g transform="translate(315,124)">
+    <rect width="104" height="40" rx="8" fill="#10223f" stroke="#1f4a8a"/>
+    <circle cx="22" cy="20" r="6" fill="#00b4ab"/>
+    <text x="38" y="25" font-size="14" font-weight="700" fill="#e6edf3">Flutter</text>
+  </g>
+  <g transform="translate(431,124)">
+    <rect width="79" height="40" rx="8" fill="#10223f" stroke="#1f4a8a"/>
+    <circle cx="22" cy="20" r="6" fill="#e34c26"/>
+    <text x="38" y="25" font-size="14" font-weight="700" fill="#e6edf3">HTML</text>
+  </g>
+  <g transform="translate(522,124)">
+    <rect width="71" height="40" rx="8" fill="#10223f" stroke="#1f4a8a"/>
+    <circle cx="22" cy="20" r="6" fill="#a371f7"/>
+    <text x="38" y="25" font-size="14" font-weight="700" fill="#e6edf3">CSS</text>
+  </g>
+  <g transform="translate(605,124)">
+    <rect width="138" height="40" rx="8" fill="#10223f" stroke="#1f4a8a"/>
+    <circle cx="22" cy="20" r="6" fill="#4285f4"/>
+    <text x="38" y="25" font-size="14" font-weight="700" fill="#e6edf3">Apps Script</text>
+  </g>
+</svg>
