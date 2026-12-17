@@ -49,6 +49,14 @@ function demoCalendar() {
   return { totalContributions: Object.values(offs).reduce((a, b) => a + b, 0), weeks };
 }
 
+// Tipo de cada repo (rótulo chico de arriba) y subtítulo si el repo no tiene descripción en GitHub.
+// Para sumar un repo nuevo: agregá una línea acá (kind: "web" | "app" | "script" | ...).
+const META = {
+  "materiasur": { kind: "web" },
+  "proyecto.materia.sur": { kind: "web" },
+  "nova-app-responsive": { kind: "app", sub: "Ayudante universitario" },
+};
+
 // Foto de tus repos públicos tomada el 16/12/2026 (lenguajes de GitHub + Markdown contado desde los archivos).
 const SNAP = {
   materiasur: { pushedAt: "2026-12-16T23:24:35Z", description: "Las industrias de cada país de Latinoamérica, puestas en mapa histórico, social, cultural y político.",
@@ -278,7 +286,10 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   for (const r of shown) {
     const isActive = Date.now() - new Date(r.pushedAt).getTime() < 90 * DAY;
     const name = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
-    const desc = r.description ? wrap(r.description, 108, 2) : [];
+    const meta = META[r.name] || {};
+    const kind = meta.kind || "repo";
+    const subtitle = r.description || meta.sub || "";
+    const desc = subtitle ? wrap(subtitle, 108, 2) : [];
     const ranked = Object.entries(r.langMap).sort((a, b) => b[1] - a[1]);
     const sum = ranked.reduce((acc, [, v]) => acc + v, 0);
     const share = ranked.map(([n, v], k) => ({ name: n, pct: sum ? (v / sum) * 100 : 0, color: LANGCOL[n] || LFALL[k % LFALL.length] }));
@@ -315,7 +326,7 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   <g transform="translate(${M},${M})">
     <rect width="${CW}" height="${CH}" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
     <line x1="0" y1="40" x2="${CW}" y2="40" stroke="#1f4a8a"/>
-    <text x="20" y="26" font-size="12" fill="#8b949e" font-family="${MONO}">• ${esc(r.name.length > 30 ? r.name.slice(0, 29) + "…" : r.name)}</text>
+    <text x="20" y="26" font-size="12" fill="#8b949e" font-family="${MONO}">• ${esc(kind)}</text>
     <circle cx="${CW - 22}" cy="21" r="5" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
     <text x="20" y="74" font-size="20" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(name)}<tspan fill="#3b82f6">_</tspan></text>
     ${desc.map((l, k) => `<text x="20" y="${96 + k * 16}" font-size="12.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n    ")}
@@ -340,20 +351,21 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
       const mpills = share.slice(0, 3).map((l) => {
         const t = `${l.name} ${fmt(l.pct)}`;
         const w = Math.ceil(t.length * 6.4 + 30);
-        const g = `<g transform="translate(${mx.toFixed(1)},98)"><rect width="${w}" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="${l.color}"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
+        const g = `<g transform="translate(${mx.toFixed(1)},102)"><rect width="${w}" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="${l.color}"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
         mx += w + 6;
         return g;
       }).join("");
-      const mdesc = r.description ? wrap(r.description, 38, 2) : [];
-      const mname = r.name.length > 26 ? r.name.slice(0, 25) + "…" : r.name;
+      const mdesc = subtitle ? wrap(subtitle, 38, 2) : [];
+      const mname = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
       writeFileSync(`assets/m-repo-${r.name}.svg`, msvg(360, 156, `Repositorio ${r.name}`, mframe(1, 360, 156) + `
   <g transform="translate(8,8)">
     <rect width="344" height="140" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
     <line x1="0" y1="30" x2="344" y2="30" stroke="#1f4a8a"/>
-    <text x="14" y="20" font-size="11" fill="#8b949e" font-family="${MONO}">• ${esc(mname)}</text>
+    <text x="14" y="20" font-size="11" fill="#8b949e" font-family="${MONO}">• ${esc(kind)}</text>
     <circle cx="326" cy="15" r="4" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
     <g transform="translate(-8,-8)">
-      ${mdesc.map((l, k) => `<text x="14" y="${62 + k * 14}" font-size="10.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n      ")}
+      <text x="14" y="62" font-size="15" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(mname)}<tspan fill="#3b82f6">_</tspan></text>
+      ${mdesc.map((l, k) => `<text x="14" y="${80 + k * 13}" font-size="10.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n      ")}
       ${mring}${mpills}
       <text x="14" y="140" font-size="10" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>
     </g>

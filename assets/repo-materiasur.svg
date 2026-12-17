@@ -8,7 +8,7 @@
   <g transform="translate(12,12)">
     <rect width="876" height="184" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
     <line x1="0" y1="40" x2="876" y2="40" stroke="#1f4a8a"/>
-    <text x="20" y="26" font-size="12" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">• materiasur</text>
+    <text x="20" y="26" font-size="12" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">• web</text>
     <circle cx="854" cy="21" r="5" fill="#2ea043"/>
     <text x="20" y="74" font-size="20" font-weight="700" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">materiasur<tspan fill="#3b82f6">_</tspan></text>
     <text x="20" y="96" font-size="12.5" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Las industrias de cada país de Latinoamérica, puestas en mapa histórico, social, cultural y político.</text>
