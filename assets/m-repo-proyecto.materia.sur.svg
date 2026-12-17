@@ -1,17 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="156" viewBox="0 0 180 156" role="img" aria-label="Repositorio proyecto.materia.sur">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="156" viewBox="0 0 360 156" role="img" aria-label="Repositorio proyecto.materia.sur">
   <style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}</style>
   <defs><radialGradient id="ga1" cx="0.2" cy="0" r="0.6"><stop offset="0" stop-color="#2f6feb" stop-opacity="0.3"/><stop offset="1" stop-color="#2f6feb" stop-opacity="0"/></radialGradient><radialGradient id="gb1" cx="0.9" cy="1" r="0.6"><stop offset="0" stop-color="#a371f7" stop-opacity="0.25"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient><radialGradient id="gc1" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#2ea043" stop-opacity="0.32"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></radialGradient></defs>
-  <rect width="180" height="156" rx="12" fill="#0b0f14"/>
-  <rect width="180" height="156" rx="12" fill="url(#ga1)"/>
-  <rect width="180" height="156" rx="12" fill="url(#gc1)"/>
-  <rect width="180" height="156" rx="12" fill="url(#gb1)"/>
-  <rect x="0.5" y="0.5" width="179" height="155" rx="11.5" fill="none" stroke="#1f4a8a"/>
+  <rect width="360" height="156" rx="12" fill="#0b0f14"/>
+  <rect width="360" height="156" rx="12" fill="url(#ga1)"/>
+  <rect width="360" height="156" rx="12" fill="url(#gc1)"/>
+  <rect width="360" height="156" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="359" height="155" rx="11.5" fill="none" stroke="#1f4a8a"/>
   <g transform="translate(8,8)">
-    <rect width="164" height="140" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
-    <line x1="0" y1="34" x2="164" y2="34" stroke="#1f4a8a"/>
-    <text x="12" y="22" font-size="11.5" font-weight="700" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">proyecto.materia.sur</text>
-    <circle cx="150" cy="17" r="4" fill="#2ea043"/>
-    <g transform="translate(-8,-8)"><g transform="translate(46,86)"><circle r="22" fill="none" stroke="#21262d" stroke-width="6"/><circle r="22" fill="none" stroke="#e34c26" stroke-width="6" stroke-dasharray="105.78 32.45" stroke-dashoffset="0.00" transform="rotate(-90)"/><circle r="22" fill="none" stroke="#a371f7" stroke-width="6" stroke-dasharray="13.78 124.45" stroke-dashoffset="-106.78" transform="rotate(-90)"/><circle r="22" fill="none" stroke="#3fb950" stroke-width="6" stroke-dasharray="8.70 129.53" stroke-dashoffset="-121.56" transform="rotate(-90)"/><circle r="22" fill="none" stroke="#58a6ff" stroke-width="6" stroke-dasharray="5.52 132.71" stroke-dashoffset="-131.27" transform="rotate(-90)"/><circle r="22" fill="none" stroke="#f1e05a" stroke-width="6" stroke-dasharray="0.50 137.73" stroke-dashoffset="-137.79" transform="rotate(-90)"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#e6edf3">77%</text></g><circle cx="90" cy="72" r="3.5" fill="#e34c26"/><text x="98" y="76" font-size="10" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">HTML 77%</text><circle cx="90" cy="90" r="3.5" fill="#a371f7"/><text x="98" y="94" font-size="10" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CSS 11%</text><circle cx="90" cy="108" r="3.5" fill="#3fb950"/><text x="98" y="112" font-size="10" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Python 7%</text></g>
-    <text x="12" y="128" font-size="9.5" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">actualizado hoy</text>
+    <rect width="344" height="140" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
+    <line x1="0" y1="30" x2="344" y2="30" stroke="#1f4a8a"/>
+    <text x="14" y="20" font-size="11" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">• proyecto.materia.sur</text>
+    <circle cx="326" cy="15" r="4" fill="#2ea043"/>
+    <g transform="translate(-8,-8)">
+      <text x="14" y="62" font-size="10.5" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Diseño, historia y cultura material en</text>
+      <text x="14" y="76" font-size="10.5" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">América Latina</text>
+      <g transform="translate(298,62)"><circle r="24" fill="none" stroke="#21262d" stroke-width="6"/><circle r="24" fill="none" stroke="#e34c26" stroke-width="6" stroke-dasharray="115.49 35.31" stroke-dashoffset="0.00" transform="rotate(-90)"/><circle r="24" fill="none" stroke="#a371f7" stroke-width="6" stroke-dasharray="15.13 135.67" stroke-dashoffset="-116.49" transform="rotate(-90)"/><circle r="24" fill="none" stroke="#3fb950" stroke-width="6" stroke-dasharray="9.58 141.21" stroke-dashoffset="-132.62" transform="rotate(-90)"/><circle r="24" fill="none" stroke="#58a6ff" stroke-width="6" stroke-dasharray="6.11 144.68" stroke-dashoffset="-143.20" transform="rotate(-90)"/><circle r="24" fill="none" stroke="#f1e05a" stroke-width="6" stroke-dasharray="0.50 150.30" stroke-dashoffset="-150.31" transform="rotate(-90)"/><text y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e6edf3">77%</text></g><g transform="translate(14.0,98)"><rect width="82" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="#e34c26"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">HTML 77%</text></g><g transform="translate(102.0,98)"><rect width="75" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="#a371f7"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CSS 11%</text></g><g transform="translate(183.0,98)"><rect width="88" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="#3fb950"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Python 7%</text></g>
+      <text x="14" y="140" font-size="10" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">actualizado hoy</text>
+    </g>
   </g>
 </svg>

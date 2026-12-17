@@ -12,7 +12,7 @@
     <g transform="translate(22,21)" clip-path="url(#c0)"><rect width="32" height="22" fill="#012169"/><path d="M0,0 L32,22 M32,0 L0,22" stroke="#fff" stroke-width="4.4"/><path d="M0,0 L32,22 M32,0 L0,22" stroke="#c8102e" stroke-width="1.8"/><path d="M16,0 V22 M0,11 H32" stroke="#fff" stroke-width="7"/><path d="M16,0 V22 M0,11 H32" stroke="#c8102e" stroke-width="4"/></g>
     <rect x="22" y="21" width="32" height="22" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
     <text x="70" y="29" font-size="15" font-weight="700" fill="#f0f6fc">English</text>
-    <text x="70" y="47" font-size="12.5" fill="#8b949e">Bilingüe o nativo</text>
+    <text x="70" y="47" font-size="12.5" fill="#8b949e">Bilingüe</text>
   </g>
   <g transform="translate(311,20)">
     <rect width="278" height="64" rx="10" fill="#0d1117" stroke="#1f4a8a"/>
@@ -20,7 +20,7 @@
     <g transform="translate(22,21)" clip-path="url(#c1)"><rect width="32" height="22" fill="#74acdf"/><rect y="7.3" width="32" height="7.4" fill="#fff"/><circle cx="16" cy="11" r="2.6" fill="#f6b40e"/></g>
     <rect x="22" y="21" width="32" height="22" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
     <text x="70" y="29" font-size="15" font-weight="700" fill="#f0f6fc">Español</text>
-    <text x="70" y="47" font-size="12.5" fill="#8b949e">Bilingüe o nativo</text>
+    <text x="70" y="47" font-size="12.5" fill="#8b949e">Nativo</text>
   </g>
   <g transform="translate(602,20)">
     <rect width="278" height="64" rx="10" fill="#0d1117" stroke="#1f4a8a"/>

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="208" viewBox="0 0 440 208" role="img" aria-label="Repositorio nova-app-responsive">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="208" viewBox="0 0 900 208" role="img" aria-label="Repositorio nova-app-responsive">
   <defs><radialGradient id="ga1" cx="0.2" cy="0" r="0.6"><stop offset="0" stop-color="#2f6feb" stop-opacity="0.3"/><stop offset="1" stop-color="#2f6feb" stop-opacity="0"/></radialGradient><radialGradient id="gb1" cx="0.9" cy="1" r="0.6"><stop offset="0" stop-color="#a371f7" stop-opacity="0.25"/><stop offset="1" stop-color="#a371f7" stop-opacity="0"/></radialGradient><radialGradient id="gc1" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#2ea043" stop-opacity="0.32"/><stop offset="1" stop-color="#2ea043" stop-opacity="0"/></radialGradient></defs>
-  <rect width="440" height="208" rx="12" fill="#0b0f14"/>
-  <rect width="440" height="208" rx="12" fill="url(#ga1)"/>
-  <rect width="440" height="208" rx="12" fill="url(#gc1)"/>
-  <rect width="440" height="208" rx="12" fill="url(#gb1)"/>
-  <rect x="0.5" y="0.5" width="439" height="207" rx="11.5" fill="none" stroke="#1f4a8a"/>
+  <rect width="900" height="208" rx="12" fill="#0b0f14"/>
+  <rect width="900" height="208" rx="12" fill="url(#ga1)"/>
+  <rect width="900" height="208" rx="12" fill="url(#gc1)"/>
+  <rect width="900" height="208" rx="12" fill="url(#gb1)"/>
+  <rect x="0.5" y="0.5" width="899" height="207" rx="11.5" fill="none" stroke="#1f4a8a"/>
   <g transform="translate(12,12)">
-    <rect width="416" height="184" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
-    <line x1="0" y1="40" x2="416" y2="40" stroke="#1f4a8a"/>
+    <rect width="876" height="184" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
+    <line x1="0" y1="40" x2="876" y2="40" stroke="#1f4a8a"/>
     <text x="20" y="26" font-size="12" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">• nova-app-responsive</text>
-    <circle cx="394" cy="21" r="5" fill="#2ea043"/>
+    <circle cx="854" cy="21" r="5" fill="#2ea043"/>
     <text x="20" y="74" font-size="20" font-weight="700" fill="#e6edf3" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">nova-app-responsive<tspan fill="#3b82f6">_</tspan></text>
     
-    <g transform="translate(20,118)"><rect width="114.60000000000001" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="12" r="3.5" fill="#f1e05a"/><text x="62.300000000000004" y="16" text-anchor="middle" font-size="11.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">JavaScript 42%</text></g><g transform="translate(142.60000000000002,118)"><rect width="66.30000000000001" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="12" r="3.5" fill="#a371f7"/><text x="38.150000000000006" y="16" text-anchor="middle" font-size="11.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CSS 28%</text></g><g transform="translate(216.90000000000003,118)"><rect width="100.80000000000001" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="12" r="3.5" fill="#58a6ff"/><text x="55.400000000000006" y="16" text-anchor="middle" font-size="11.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Markdown 15%</text></g>
-    <text x="20" y="168" font-size="12" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">actualizado hace 1 día</text><g transform="translate(350,96)">
+    <g transform="translate(20,118)"><rect width="131" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="13" cy="12" r="3.5" fill="#f1e05a"/><text x="24" y="16" font-size="11.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">JavaScript 42%</text></g><g transform="translate(159,118)"><rect width="83" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="13" cy="12" r="3.5" fill="#a371f7"/><text x="24" y="16" font-size="11.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CSS 28%</text></g><g transform="translate(250,118)"><rect width="117" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="13" cy="12" r="3.5" fill="#58a6ff"/><text x="24" y="16" font-size="11.5" fill="#9fc4f5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Markdown 15%</text></g>
+    <text x="20" y="168" font-size="12" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">actualizado hace 1 día</text><g transform="translate(810,96)">
       <circle r="30" fill="none" stroke="#21262d" stroke-width="7"/><circle r="30" fill="none" stroke="#f1e05a" stroke-width="7" stroke-dasharray="77.75 110.75" stroke-dashoffset="0.00" transform="rotate(-90)"/><circle r="30" fill="none" stroke="#a371f7" stroke-width="7" stroke-dasharray="51.80 136.69" stroke-dashoffset="-78.95" transform="rotate(-90)"/><circle r="30" fill="none" stroke="#58a6ff" stroke-width="7" stroke-dasharray="26.34 162.15" stroke-dashoffset="-131.95" transform="rotate(-90)"/><circle r="30" fill="none" stroke="#e34c26" stroke-width="7" stroke-dasharray="22.85 165.65" stroke-dashoffset="-159.49" transform="rotate(-90)"/><circle r="30" fill="none" stroke="#3fb950" stroke-width="7" stroke-dasharray="3.76 184.74" stroke-dashoffset="-183.54" transform="rotate(-90)"/>
       <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#e6edf3">42%</text>
       <text y="48" text-anchor="middle" font-size="10" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">JavaScript</text>

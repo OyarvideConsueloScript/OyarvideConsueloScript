@@ -231,56 +231,54 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   const COL = ["#1b1f24", "#2a4a73", "#2f5f96", "#3b82f6", "#58a6ff"];
   const S = 12, G = 3.2;
   const gridW = weeks.length * (S + G) - G;
-  const x0 = 48 + Math.max(0, (844 - 20 - gridW) / 2);
+  const x0 = 32 + Math.max(0, (836 - gridW) / 2);
   const rects = weeks
     .map((w, wi) =>
       w.contributionDays.map((d) => {
         const row = new Date(d.date).getUTCDay();
-        return `<rect x="${(x0 + wi * (S + G)).toFixed(1)}" y="${(138 + row * (S + G)).toFixed(1)}" width="${S}" height="${S}" rx="3" fill="${COL[lvl(d.contributionCount)]}"/>`;
+        return `<rect x="${(x0 + wi * (S + G)).toFixed(1)}" y="${(76 + row * (S + G)).toFixed(1)}" width="${S}" height="${S}" rx="3" fill="${COL[lvl(d.contributionCount)]}"/>`;
       }).join("")
     )
     .join("");
-  const H = 138 + 7 * (S + G) + 50;
-  const legend = COL.map((c, i) => `<rect x="${724 + i * 18}" y="64" width="12" height="12" rx="3" fill="${c}"/>`).join("");
+  const H = 76 + 7 * (S + G) + 32;
+  const legend = COL.map((c, i) => `<rect x="${724 + i * 18}" y="32" width="12" height="12" rx="3" fill="${c}"/>`).join("");
   writeFileSync("assets/contributions.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${H}" viewBox="0 0 900 ${H}" role="img" aria-label="Actividad de contribuciones">
   <style>text{font-family:${FONT}}</style>
-  <defs>${glow(1, "#2f6feb", "#3fb950")}</defs>${frame(1, 900, H)}
-  <text x="48" y="74" font-size="30" font-weight="700" fill="#f0f6fc">Actividad de contribuciones</text>
-  <text x="48" y="102" font-size="13" font-weight="700" letter-spacing="1.6" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
-  <text x="716" y="75" text-anchor="end" font-size="13" fill="#8b949e">Menos</text>${legend}
-  <text x="820" y="75" font-size="13" fill="#8b949e">Más</text>
+  <defs>${glow(1, "#2f6feb", "#3fb950")}</defs>${mframe(1, 900, H)}
+  <text x="32" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
+  <text x="716" y="43" text-anchor="end" font-size="13" fill="#8b949e">Menos</text>${legend}
+  <text x="820" y="43" font-size="13" fill="#8b949e">Más</text>
   ${rects}
 </svg>
 `);
   // versión móvil: últimas 24 semanas
   const MW = 24, MS = 10, MG = 2.8;
   const mweeks = weeks.slice(-MW);
-  const mx0 = 28 + Math.max(0, (304 - (mweeks.length * (MS + MG) - MG)) / 2);
+  const mx0 = 14 + Math.max(0, (332 - (mweeks.length * (MS + MG) - MG)) / 2);
   const mrects = mweeks.map((w, wi) => w.contributionDays.map((d) => {
     const row = new Date(d.date).getUTCDay();
-    return `<rect x="${(mx0 + wi * (MS + MG)).toFixed(1)}" y="${(96 + row * (MS + MG)).toFixed(1)}" width="${MS}" height="${MS}" rx="2" fill="${COL[lvl(d.contributionCount)]}"/>`;
+    return `<rect x="${(mx0 + wi * (MS + MG)).toFixed(1)}" y="${(52 + row * (MS + MG)).toFixed(1)}" width="${MS}" height="${MS}" rx="2" fill="${COL[lvl(d.contributionCount)]}"/>`;
   }).join("")).join("");
-  const my = 96 + 7 * (MS + MG) + 12;
-  const mleg = COL.map((c, i) => `<rect x="${236 + i * 15}" y="${my}" width="10" height="10" rx="2" fill="${c}"/>`).join("");
-  const mH = my + 40;
-  writeFileSync("assets/m-contributions.svg", msvg(360, mH, "Actividad de contribuciones", mframe(1, 360, mH, 14) + `
-  <text x="28" y="50" font-size="18" font-weight="700" fill="#f0f6fc">Actividad de contribuciones</text>
-  <text x="28" y="70" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
+  const my = 52 + 7 * (MS + MG) + 12;
+  const mleg = COL.map((c, i) => `<rect x="${252 + i * 15}" y="${my}" width="10" height="10" rx="2" fill="${c}"/>`).join("");
+  const mH = my + 24;
+  writeFileSync("assets/m-contributions.svg", msvg(360, mH, "Actividad de contribuciones", mframe(1, 360, mH) + `
+  <text x="14" y="34" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">${calendar.totalContributions} CONTRIBUCIONES EN EL ÚLTIMO AÑO</text>
   ${mrects}
-  <text x="28" y="${my + 9}" font-size="9.5" fill="#8b949e">ÚLTIMAS ${mweeks.length} SEMANAS</text>
-  <text x="${230}" y="${my + 9}" text-anchor="end" font-size="9.5" fill="#8b949e">Menos</text>${mleg}
-  <text x="${236 + 5 * 15 + 4}" y="${my + 9}" font-size="9.5" fill="#8b949e">Más</text>`));
+  <text x="14" y="${my + 9}" font-size="9.5" fill="#8b949e">ÚLTIMAS ${mweeks.length} SEMANAS</text>
+  <text x="${246}" y="${my + 9}" text-anchor="end" font-size="9.5" fill="#8b949e">Menos</text>${mleg}
+  <text x="${252 + 5 * 15 + 4}" y="${my + 9}" font-size="9.5" fill="#8b949e">Más</text>`));
 }
 
 // ---------- una tarjeta clickeable por repo (repo-<nombre>.svg) + bloque del README ----------
 {
   const shown = repos.filter((r) => /^[A-Za-z0-9._-]+$/.test(r.name)).slice(0, 6);
-  const CW = 416, CH = 184, M = 12;
+  const CW = 876, CH = 184, M = 12;
   const links = [];
   for (const r of shown) {
     const isActive = Date.now() - new Date(r.pushedAt).getTime() < 90 * DAY;
     const name = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
-    const desc = r.description ? wrap(r.description, 36, 2) : [];
+    const desc = r.description ? wrap(r.description, 108, 2) : [];
     const ranked = Object.entries(r.langMap).sort((a, b) => b[1] - a[1]);
     const sum = ranked.reduce((acc, [, v]) => acc + v, 0);
     const share = ranked.map(([n, v], k) => ({ name: n, pct: sum ? (v / sum) * 100 : 0, color: LANGCOL[n] || LFALL[k % LFALL.length] }));
@@ -288,8 +286,8 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
     let tx = 20;
     const pills = share.slice(0, 3).map((l) => {
       const t = `${l.name} ${fmt(l.pct)}`;
-      const w = t.length * 6.9 + 18;
-      const g = `<g transform="translate(${tx},118)"><rect width="${w}" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="12" r="3.5" fill="${l.color}"/><text x="${w / 2 + 5}" y="16" text-anchor="middle" font-size="11.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
+      const w = Math.ceil(t.length * 6.9 + 34);
+      const g = `<g transform="translate(${tx},118)"><rect width="${w}" height="24" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="13" cy="12" r="3.5" fill="${l.color}"/><text x="24" y="16" font-size="11.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
       tx += w + 8;
       return g;
     }).join("");
@@ -327,30 +325,41 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
 </svg>
 `;
     writeFileSync(`assets/repo-${r.name}.svg`, svg);
-    // versión móvil (180 de ancho, dos por fila)
+    // versión móvil (360 de ancho, una por fila)
     {
-      const mC = 2 * Math.PI * 22;
+      const mC = 2 * Math.PI * 24;
       let macc = 0;
       const marcs = share.map((l) => {
         const len = (mC * l.pct) / 100;
-        const seg = `<circle r="22" fill="none" stroke="${l.color}" stroke-width="6" stroke-dasharray="${Math.max(len - 1, 0.5).toFixed(2)} ${(mC - Math.max(len - 1, 0.5)).toFixed(2)}" stroke-dashoffset="${(-macc).toFixed(2)}" transform="rotate(-90)"/>`;
+        const seg = `<circle r="24" fill="none" stroke="${l.color}" stroke-width="6" stroke-dasharray="${Math.max(len - 1, 0.5).toFixed(2)} ${(mC - Math.max(len - 1, 0.5)).toFixed(2)}" stroke-dashoffset="${(-macc).toFixed(2)}" transform="rotate(-90)"/>`;
         macc += len;
         return seg;
       }).join("");
-      const mring = !share.length ? "" : `<g transform="translate(46,86)"><circle r="22" fill="none" stroke="#21262d" stroke-width="6"/>${marcs}<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#e6edf3">${Math.round(share[0].pct)}%</text></g>`;
-      const mtags = share.slice(0, 3).map((l, k) => `<circle cx="90" cy="${72 + k * 18}" r="3.5" fill="${l.color}"/><text x="98" y="${76 + k * 18}" font-size="10" fill="#9fc4f5" font-family="${MONO}">${esc((l.name.length > 9 ? l.name.slice(0, 8) + "…" : l.name) + " " + fmt(l.pct))}</text>`).join("");
-      const mname = r.name.length > 20 ? r.name.slice(0, 19) + "…" : r.name;
-      writeFileSync(`assets/m-repo-${r.name}.svg`, msvg(180, 156, `Repositorio ${r.name}`, mframe(1, 180, 156) + `
+      const mring = !share.length ? "" : `<g transform="translate(298,62)"><circle r="24" fill="none" stroke="#21262d" stroke-width="6"/>${marcs}<text y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e6edf3">${Math.round(share[0].pct)}%</text></g>`;
+      let mx = 14;
+      const mpills = share.slice(0, 3).map((l) => {
+        const t = `${l.name} ${fmt(l.pct)}`;
+        const w = Math.ceil(t.length * 6.4 + 30);
+        const g = `<g transform="translate(${mx.toFixed(1)},98)"><rect width="${w}" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="${l.color}"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
+        mx += w + 6;
+        return g;
+      }).join("");
+      const mdesc = r.description ? wrap(r.description, 38, 2) : [];
+      const mname = r.name.length > 26 ? r.name.slice(0, 25) + "…" : r.name;
+      writeFileSync(`assets/m-repo-${r.name}.svg`, msvg(360, 156, `Repositorio ${r.name}`, mframe(1, 360, 156) + `
   <g transform="translate(8,8)">
-    <rect width="164" height="140" rx="8" fill="#0d1117" stroke="#1f4a8a"/>
-    <line x1="0" y1="34" x2="164" y2="34" stroke="#1f4a8a"/>
-    <text x="12" y="22" font-size="11.5" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(mname)}</text>
-    <circle cx="150" cy="17" r="4" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
-    <g transform="translate(-8,-8)">${mring}${mtags}</g>
-    <text x="12" y="128" font-size="9.5" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>
+    <rect width="344" height="140" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
+    <line x1="0" y1="30" x2="344" y2="30" stroke="#1f4a8a"/>
+    <text x="14" y="20" font-size="11" fill="#8b949e" font-family="${MONO}">• ${esc(mname)}</text>
+    <circle cx="326" cy="15" r="4" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
+    <g transform="translate(-8,-8)">
+      ${mdesc.map((l, k) => `<text x="14" y="${62 + k * 14}" font-size="10.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n      ")}
+      ${mring}${mpills}
+      <text x="14" y="140" font-size="10" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>
+    </g>
   </g>`));
     }
-    links.push(`  <a href="https://github.com/${login || "OyarvideConsueloScript"}/${r.name}"><picture><source media="(max-width: 600px)" srcset="assets/m-repo-${r.name}.svg"><img src="assets/repo-${r.name}.svg" alt="Repositorio ${r.name}" width="49%"/></picture></a>`);
+    links.push(`  <a href="https://github.com/${login || "OyarvideConsueloScript"}/${r.name}"><picture><source media="(max-width: 480px)" srcset="assets/m-repo-${r.name}.svg"><img src="assets/repo-${r.name}.svg" alt="Repositorio ${r.name}" width="100%"/></picture></a>`);
   }
   const block = `<!-- REPOS:START -->\n<p>\n${links.join("\n")}\n</p>\n<!-- REPOS:END -->`;
   const readme = readFileSync("README.md", "utf8");
@@ -386,25 +395,23 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
   function card(title, sub, cmd, items, top, uid, h) {
     const body = items.length
       ? items.map((it, k) => {
-          const y = 150 + k * 40;
+          const y = 92 + k * 40;
           const has = it.pct !== null;
-          const w = has ? Math.max(6, (480 * it.pct) / 100) : 0;
+          const w = has ? Math.max(6, (508 * it.pct) / 100) : 0;
           return `
-    <circle cx="58" cy="${y - 5}" r="7" fill="${it.color}"/>
-    <text x="78" y="${y}" font-size="16" font-weight="700" fill="#f0f6fc">${esc(it.name)}</text>
+    <circle cx="44" cy="${y - 5}" r="7" fill="${it.color}"/>
+    <text x="64" y="${y}" font-size="16" font-weight="700" fill="#f0f6fc">${esc(it.name)}</text>
     <text x="336" y="${y}" text-anchor="end" font-size="15" font-weight="700" fill="${has ? it.color : "#6e7681"}">${has ? Math.round(it.pct) + "%" : "···"}</text>
-    <rect x="360" y="${y - 10}" width="480" height="10" rx="3" fill="#2a2f36"/>${has ? `
+    <rect x="360" y="${y - 10}" width="508" height="10" rx="3" fill="#2a2f36"/>${has ? `
     <rect x="360" y="${y - 10}" width="${w.toFixed(1)}" height="10" rx="3" fill="${it.color}"/>` : ""}`;
         }).join("")
-      : `<text x="58" y="150" font-size="14" fill="#8b949e">Sin datos todavía</text>`;
+      : `<text x="44" y="92" font-size="14" fill="#8b949e">Sin datos todavía</text>`;
     return `
-  <g transform="translate(0,${top})">${frame(uid, 900, h)}
-    <text x="48" y="74" font-size="30" font-weight="700" fill="#f0f6fc">${esc(title)}</text>
-    <text x="840" y="70" text-anchor="end" font-size="15" font-weight="700" fill="#58a6ff">&gt; ${esc(cmd)}</text>
-    <text x="48" y="100" font-size="13" font-weight="700" letter-spacing="1.6" fill="#8b949e">${esc(sub)}</text>${body}
+  <g transform="translate(0,${top})">${mframe(uid, 900, h)}
+    <text x="32" y="44" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8b949e">${esc(sub)}</text>${body}
   </g>`;
   }
-  const h1 = 170 + Math.max(langItems.length, 1) * 40;
+  const h1 = 84 + Math.max(langItems.length, 1) * 40;
   const TH = h1;
   writeFileSync("assets/stack.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${TH}" viewBox="0 0 900 ${TH}" role="img" aria-label="Lenguajes y tipos de archivo">
   <style>text{font-family:${FONT}}</style>
@@ -413,19 +420,18 @@ writeFileSync("assets/stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width
 `);
   {
     const rowsM = langItems.map((it, k) => {
-      const y = 108 + k * 44;
-      const w = Math.max(6, (304 * it.pct) / 100);
+      const y = 70 + k * 44;
+      const w = Math.max(6, (332 * it.pct) / 100);
       return `
-  <circle cx="34" cy="${y - 4}" r="5" fill="${it.color}"/>
-  <text x="46" y="${y}" font-size="13" font-weight="700" fill="#f0f6fc">${esc(it.name)}</text>
-  <text x="332" y="${y}" text-anchor="end" font-size="13" font-weight="700" fill="${it.color}">${Math.round(it.pct)}%</text>
-  <rect x="28" y="${y + 9}" width="304" height="7" rx="3" fill="#2a2f36"/>
-  <rect x="28" y="${y + 9}" width="${w.toFixed(1)}" height="7" rx="3" fill="${it.color}"/>`;
+  <circle cx="26" cy="${y - 4}" r="5" fill="${it.color}"/>
+  <text x="38" y="${y}" font-size="13" font-weight="700" fill="#f0f6fc">${esc(it.name)}</text>
+  <text x="338" y="${y}" text-anchor="end" font-size="13" font-weight="700" fill="${it.color}">${Math.round(it.pct)}%</text>
+  <rect x="14" y="${y + 9}" width="332" height="7" rx="3" fill="#2a2f36"/>
+  <rect x="14" y="${y + 9}" width="${w.toFixed(1)}" height="7" rx="3" fill="${it.color}"/>`;
     }).join("");
-    const Hm = 108 + Math.max(langItems.length, 1) * 44 + 12;
-    writeFileSync("assets/m-stack.svg", msvg(360, Hm, "Stack de lenguajes", mframe(1, 360, Hm, 14) + `
-  <text x="28" y="50" font-size="19" font-weight="700" fill="#f0f6fc">Stack de lenguajes</text>
-  <text x="28" y="70" font-size="9" font-weight="700" letter-spacing="1.2" fill="#8b949e">GITHUB + MARKDOWN, POR TAMAÑO</text>${rowsM}`));
+    const Hm = 70 + Math.max(langItems.length, 1) * 44 + 8;
+    writeFileSync("assets/m-stack.svg", msvg(360, Hm, "Stack de lenguajes", mframe(1, 360, Hm) + `
+  <text x="14" y="34" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#8b949e">GITHUB + MARKDOWN, POR TAMAÑO</text>${rowsM}`));
   }
 }
 
