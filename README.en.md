@@ -4,6 +4,12 @@
 
 </div>
 
+<div align="center">
+
+[Español](README.md) · **English**
+
+</div>
+
 ## About me
 
 > I turn complex data into actionable insights.
@@ -17,15 +23,15 @@ Almost 9 years of experience in consulting, editorial manufacturing, production 
 
 <!-- REPOS:START -->
 <p>
-  <a href="https://github.com/OyarvideConsueloScript/proyecto.final.web"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-proyecto.final.web.svg"><img src="assets/en/repo-proyecto.final.web.svg" alt="Repository proyecto.final.web" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/en.checklist.deliverables.pm"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-en.checklist.deliverables.pm.svg"><img src="assets/en/repo-en.checklist.deliverables.pm.svg" alt="Repository en.checklist.deliverables.pm" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/en.prd.manufacture"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-en.prd.manufacture.svg"><img src="assets/en/repo-en.prd.manufacture.svg" alt="Repository en.prd.manufacture" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/en.ux.discovery.manufacture"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-en.ux.discovery.manufacture.svg"><img src="assets/en/repo-en.ux.discovery.manufacture.svg" alt="Repository en.ux.discovery.manufacture" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/checklist.entregables.pm.es"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-checklist.entregables.pm.es.svg"><img src="assets/en/repo-checklist.entregables.pm.es.svg" alt="Repository checklist.entregables.pm.es" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/prd.manufactura.es"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-prd.manufactura.es.svg"><img src="assets/en/repo-prd.manufactura.es.svg" alt="Repository prd.manufactura.es" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/ux.discovery.manufactura.es"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-ux.discovery.manufactura.es.svg"><img src="assets/en/repo-ux.discovery.manufactura.es.svg" alt="Repository ux.discovery.manufactura.es" width="100%"/></picture></a>
   <a href="https://github.com/OyarvideConsueloScript/proyecto.materia.sur"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-proyecto.materia.sur.svg"><img src="assets/en/repo-proyecto.materia.sur.svg" alt="Repository proyecto.materia.sur" width="100%"/></picture></a>
   <a href="https://github.com/OyarvideConsueloScript/nova.app"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-nova.app.svg"><img src="assets/en/repo-nova.app.svg" alt="Repository nova.app" width="100%"/></picture></a>
-  <a href="https://github.com/OyarvideConsueloScript/en.ux.discovery.manufacture"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-en.ux.discovery.manufacture.svg"><img src="assets/en/repo-en.ux.discovery.manufacture.svg" alt="Repository en.ux.discovery.manufacture" width="100%"/></picture></a>
-  <a href="https://github.com/OyarvideConsueloScript/en.prd.manufacture"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-en.prd.manufacture.svg"><img src="assets/en/repo-en.prd.manufacture.svg" alt="Repository en.prd.manufacture" width="100%"/></picture></a>
-  <a href="https://github.com/OyarvideConsueloScript/en.checklist.deliverables.pm"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-en.checklist.deliverables.pm.svg"><img src="assets/en/repo-en.checklist.deliverables.pm.svg" alt="Repository en.checklist.deliverables.pm" width="100%"/></picture></a>
-  <a href="https://github.com/OyarvideConsueloScript/ux.discovery.manufactura.es"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-ux.discovery.manufactura.es.svg"><img src="assets/en/repo-ux.discovery.manufactura.es.svg" alt="Repository ux.discovery.manufactura.es" width="100%"/></picture></a>
-  <a href="https://github.com/OyarvideConsueloScript/prd.manufactura.es"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-prd.manufactura.es.svg"><img src="assets/en/repo-prd.manufactura.es.svg" alt="Repository prd.manufactura.es" width="100%"/></picture></a>
-  <a href="https://github.com/OyarvideConsueloScript/checklist.entregables.pm.es"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-checklist.entregables.pm.es.svg"><img src="assets/en/repo-checklist.entregables.pm.es.svg" alt="Repository checklist.entregables.pm.es" width="100%"/></picture></a>
+  <a href="https://github.com/OyarvideConsueloScript/proyecto.final.web"><picture><source media="(max-width: 480px)" srcset="assets/en/m-repo-proyecto.final.web.svg"><img src="assets/en/repo-proyecto.final.web.svg" alt="Repository proyecto.final.web" width="100%"/></picture></a>
 </p>
 <!-- REPOS:END -->
 
@@ -63,9 +69,3 @@ Almost 9 years of experience in consulting, editorial manufacturing, production 
   <a href="mailto:oyarvideconsuelo@gmail.com"><picture><source media="(max-width: 480px)" srcset="assets/m-contacto-email.svg"><img src="assets/contacto-email.svg" alt="Email: oyarvideconsuelo@gmail.com" width="49%"/></picture></a>
   <a href="https://linkedin.com/in/oyarvideconsuelo"><picture><source media="(max-width: 480px)" srcset="assets/m-contacto-linkedin.svg"><img src="assets/contacto-linkedin.svg" alt="LinkedIn: in/oyarvideconsuelo" width="49%"/></picture></a>
 </p>
-
-<div align="center">
-
-[Español](README.md) · **English**
-
-</div>

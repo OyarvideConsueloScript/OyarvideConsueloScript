@@ -73,7 +73,7 @@ function demoCalendar() {
 // Para sumar un repo nuevo: agregá una línea acá (kind: "web" | "app" | "script" | ...).
 // "en" es la descripción para la versión en inglés (si falta, se usa la de GitHub).
 const META = {
-  "proyecto.final.web": { kind: "web", en: "Each Latin American country's industries, placed on a historical, social, cultural and political map." },
+  "proyecto.final.web": { kind: "web", es: "Entrega para curso de diseño web sobre front-end y arquitectura inicial de datos del proyecto Materia Sur", en: "Web design course submission on front-end and initial data architecture for the Materia Sur project" },
   "proyecto.materia.sur": { kind: "web", en: "Design, history and material culture in Latin America" },
   "nova.app": { kind: "app", sub: "Ayudante universitario", en: "University teaching assistant" },
   "checklist.entregables.pm.es": { kind: "docs", en: "The checklist you need to deliver every PM document. Spanish version" },
@@ -83,10 +83,12 @@ const META = {
   "en.ux.discovery.manufacture": { kind: "docs" },
   "en.prd.manufacture": { kind: "docs" },
 };
-// Orden fijo de las tarjetas: proyectos primero y después los documentos en el idioma de cada versión. Un repo nuevo que no figure acá va al final.
-const ORDER = EN
-  ? ["proyecto.final.web", "proyecto.materia.sur", "nova.app", "en.ux.discovery.manufacture", "en.prd.manufacture", "en.checklist.deliverables.pm", "ux.discovery.manufactura.es", "prd.manufactura.es", "checklist.entregables.pm.es"]
-  : ["proyecto.final.web", "proyecto.materia.sur", "nova.app", "ux.discovery.manufactura.es", "prd.manufactura.es", "checklist.entregables.pm.es", "en.ux.discovery.manufacture", "en.prd.manufacture", "en.checklist.deliverables.pm"];
+// Orden fijo de las tarjetas (igual en las dos versiones): herramientas PM en inglés, herramientas PM en español (mismo orden), Materia Sur, Nova y al final proyecto.final.web. Un repo nuevo que no figure acá va al final.
+const ORDER = [
+  "en.checklist.deliverables.pm", "en.prd.manufacture", "en.ux.discovery.manufacture",
+  "checklist.entregables.pm.es", "prd.manufactura.es", "ux.discovery.manufactura.es",
+  "proyecto.materia.sur", "nova.app", "proyecto.final.web",
+];
 
 // Foto de tus repos públicos tomada el 17/12/2026 (lenguajes de GitHub + Markdown contado desde los archivos).
 const SNAP = {
@@ -324,7 +326,7 @@ writeFileSync(A + "stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="9
     const name = r.name.length > 40 ? r.name.slice(0, 39) + "…" : r.name;
     const meta = META[r.name] || {};
     const kind = meta.kind || "repo";
-    const subtitle = ((EN && meta.en) || r.description || meta.sub || "").trim();
+    const subtitle = ((EN && meta.en) || (!EN && meta.es) || r.description || meta.sub || "").trim();
     const desc = subtitle ? wrap(subtitle, 98, 2) : [];
     const ranked = Object.entries(r.langMap).sort((a, b) => b[1] - a[1]);
     const sum = ranked.reduce((acc, [, v]) => acc + v, 0);
@@ -383,19 +385,20 @@ writeFileSync(A + "stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="9
         return seg;
       }).join("");
       const mring = !share.length ? "" : `<g transform="translate(298,62)"><circle r="24" fill="none" stroke="#21262d" stroke-width="6"/>${marcs}<text y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e6edf3">${Math.round(share[0].pct)}%</text></g>`;
+      const mdesc = subtitle ? wrap(subtitle, 38, 4) : [];
+      const mx3 = Math.max(0, mdesc.length - 2) * 13; // tercera línea de subtítulo: la tarjeta crece para que no se corte
       let mx = 14;
       const mpills = share.slice(0, 3).map((l) => {
         const t = `${l.name} ${fmt(l.pct)}`;
         const w = Math.ceil(t.length * 6.4 + 30);
-        const g = `<g transform="translate(${mx.toFixed(1)},102)"><rect width="${w}" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="${l.color}"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
+        const g = `<g transform="translate(${mx.toFixed(1)},${102 + mx3})"><rect width="${w}" height="22" rx="6" fill="#10223f" stroke="#1f4a8a"/><circle cx="12" cy="11" r="3.2" fill="${l.color}"/><text x="22" y="15" font-size="10.5" fill="#9fc4f5" font-family="${MONO}">${esc(t)}</text></g>`;
         mx += w + 6;
         return g;
       }).join("");
-      const mdesc = subtitle ? wrap(subtitle, 38, 2) : [];
       const mname = r.name.length > 28 ? r.name.slice(0, 27) + "…" : r.name;
-      writeFileSync(`${A}m-repo-${r.name}.svg`, msvg(360, 156, `${T.repo} ${r.name}`, mframe(1, 360, 156) + `
+      writeFileSync(`${A}m-repo-${r.name}.svg`, msvg(360, 156 + mx3, `${T.repo} ${r.name}`, mframe(1, 360, 156 + mx3) + `
   <g transform="translate(8,8)">
-    <rect width="344" height="140" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
+    <rect width="344" height="${140 + mx3}" rx="8" fill="#0d1117" fill-opacity="0.78" stroke="#1f4a8a"/>
     <line x1="0" y1="30" x2="344" y2="30" stroke="#1f4a8a"/>
     <text x="14" y="20" font-size="11" fill="#8b949e" font-family="${MONO}">• ${esc(kind)}</text>
     <circle cx="326" cy="15" r="4" fill="${isActive ? "#2ea043" : "#6e7681"}"/>
@@ -403,7 +406,7 @@ writeFileSync(A + "stats.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="9
       <text x="14" y="62" font-size="15" font-weight="700" fill="#e6edf3" font-family="${MONO}">${esc(mname)}<tspan fill="#3b82f6">_</tspan></text>
       ${mdesc.map((l, k) => `<text x="14" y="${80 + k * 13}" font-size="10.5" fill="#8b949e" font-family="${MONO}">${esc(l)}</text>`).join("\n      ")}
       ${mring}${mpills}
-      <text x="14" y="140" font-size="10" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>
+      <text x="14" y="${140 + mx3}" font-size="10" fill="#8b949e" font-family="${MONO}">${esc(foot)}</text>
     </g>
   </g>`));
     }
