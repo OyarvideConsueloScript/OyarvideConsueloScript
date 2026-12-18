@@ -2,8 +2,6 @@
 
 <picture><source media="(max-width: 480px)" srcset="assets/m-header.svg"><img src="assets/header.svg" alt="Consuelo Oyarvide Durán · Product Management · UX · Agile · Manufacturing & Tech" width="100%"/></picture>
 
-**Español** · [English](README.en.md)
-
 </div>
 
 ## Sobre mí
@@ -65,3 +63,9 @@ Casi 9 años de experiencia en consultoría, manufactura editorial, investigaci�
   <a href="mailto:oyarvideconsuelo@gmail.com"><picture><source media="(max-width: 480px)" srcset="assets/m-contacto-email.svg"><img src="assets/contacto-email.svg" alt="Email: oyarvideconsuelo@gmail.com" width="49%"/></picture></a>
   <a href="https://linkedin.com/in/oyarvideconsuelo"><picture><source media="(max-width: 480px)" srcset="assets/m-contacto-linkedin.svg"><img src="assets/contacto-linkedin.svg" alt="LinkedIn: in/oyarvideconsuelo" width="49%"/></picture></a>
 </p>
+
+<div align="center">
+
+**Español** · [English](README.en.md)
+
+</div>
